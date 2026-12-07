@@ -15,6 +15,7 @@ export function useWaitlist(respond: BirthResponse) {
   const [draft, setDraft] = React.useState(emptyDetails);
   const [duplicate, setDuplicate] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const [noted, setNoted] = React.useState(false);
   const [error, setError] = React.useState<"email" | "save" | null>(null);
   const locked = React.useRef(false);
 
@@ -56,6 +57,7 @@ export function useWaitlist(respond: BirthResponse) {
     setError(null);
     try {
       setEntry(await updateWaitlist(entry, draft));
+      if (step === "done") setNoted(true);
       setStep(next);
       respond(next === "done" ? "happy" : "curious", next === "done" ? "nod" : "tilt", 1400);
     } catch {
@@ -88,12 +90,13 @@ export function useWaitlist(respond: BirthResponse) {
   function reset() {
     if (locked.current) return;
     setStep("email"); setEmail(""); setEntry(null); setDraft(emptyDetails());
-    setDuplicate(false); setError(null); respond("idle");
+    setDuplicate(false); setNoted(false); setError(null); respond("idle");
   }
 
   return {
-    step, email, entry, draft, duplicate, busy, error, join, save, toggleRole, toggleAge, reset,
+    step, email, entry, draft, duplicate, busy, error, noted, join, save, toggleRole, toggleAge, reset,
     setEmail(value: string) { setEmail(value); setError(null); },
+    setMessage(value: string) { setDraft((d) => ({ ...d, message: value })); setNoted(false); setError(null); },
     back() {
       if (locked.current) return;
       setStep("roles");

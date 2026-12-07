@@ -29,6 +29,11 @@ const sv = {
     edit: "Ändra dina svar",
     registeredEmail: "Du är anmäld med",
     anotherEmail: "Använd en annan e-postadress",
+    messageLabel: "Något annat du vill att vi ska veta?",
+    messagePlaceholder: "Berätta om din situation, vilka utmaningar du möter eller vad du skulle vilja se i Nuro…",
+    messageHint: "Frivilligt. Skriv gärna utan barnets namn.",
+    send: "Skicka",
+    messageSent: "Tack! Vi har fått din kommentar.",
     savedAnnouncement: "Din e-postadress är sparad. De följande frågorna är frivilliga.",
     doneAnnouncement: "Dina svar är sparade.",
     roles: {
@@ -73,6 +78,11 @@ const en: typeof sv = {
     edit: "Edit your answers",
     registeredEmail: "You joined with",
     anotherEmail: "Use a different email address",
+    messageLabel: "Anything else you’d like us to know?",
+    messagePlaceholder: "Tell us about your situation, the challenges you face, or what you’d love to see in Nuro…",
+    messageHint: "Optional. Please leave out your child’s name.",
+    send: "Send",
+    messageSent: "Thank you! We’ve received your comment.",
     savedAnnouncement: "Your email is saved. The following questions are optional.",
     doneAnnouncement: "Your answers are saved.",
     roles: {
