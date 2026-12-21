@@ -5,7 +5,6 @@ import SiteLayout from "@/layouts/SiteLayout.astro";
 import Reveal from "@/components/motion/Reveal.astro";
 import RelatedPosts from "@/components/blog/RelatedPosts.astro";
 import PostCta from "@/components/blog/PostCta.astro";
-import styles from "@/components/blog/blog.module.css";
 import { buildTagIndex, tagSlug, tagLabel } from "@/lib/blog-tags";
 import { canonicalUrl, SITE_URL } from "@/i18n/ui";
 
@@ -76,23 +75,23 @@ const breadcrumb = {
 
 <SiteLayout title={`${post.data.title} | Nuro`} description={post.data.description} ogType="article" publishedTime={post.data.pubDate.toISOString()} author={post.data.author} ogImage={`${SITE_URL}/og/blog-sv/${post.id}.png`} ogImageAlt={post.data.title}>
   <main id="main-content" tabindex="-1">
-    <section class={styles.section}>
-      <div class={`${styles.container} ${styles.article}`}>
-        <a class={styles.backLink} href="/sv/blog">← Blogg</a>
-        <Reveal as="h1" eager class={styles.heading}>{post.data.title}</Reveal>
-        <Reveal as="p" eager delay={0.06} class={styles.articleMeta}>
+    <section class="blog-section">
+      <div class="blog-container blog-article">
+        <a class="blog-backLink" href="/sv/blog">← Blogg</a>
+        <Reveal as="h1" eager class="blog-heading">{post.data.title}</Reveal>
+        <Reveal as="p" eager delay={0.06} class="blog-articleMeta">
           {fmt(post.data.pubDate)} · {post.data.author}
         </Reveal>
         {tagSlugs.length > 0 && (
-          <div class={styles.tags}>
+          <div class="blog-tags">
             {tagSlugs.map((s) => (
-              <a class={styles.tagChip} href={`/sv/blog/tag/${s}`}>{tagLabel(s, "sv")}</a>
+              <a class="blog-tagChip" href={`/sv/blog/tag/${s}`}>{tagLabel(s, "sv")}</a>
             ))}
           </div>
         )}
         {hero && (
           <img
-            class={`${styles.heroImage} ${hero.height > hero.width ? styles.heroPortrait : ""}`}
+            class:list={["blog-heroImage", { "blog-heroPortrait": hero.height > hero.width }]}
             src={hero.src}
             alt={hero.alt}
             width={hero.width}
@@ -101,7 +100,7 @@ const breadcrumb = {
             decoding="async"
           />
         )}
-        <article class={styles.prose}>
+        <article class="blog-prose">
           <Content />
         </article>
       </div>

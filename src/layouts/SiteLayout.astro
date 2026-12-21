@@ -1,21 +1,34 @@
 ---
 import Layout from "./Layout.astro";
-import SiteHeader from "@/components/site/SiteHeader.astro";
-import SiteFooter from "@/components/site/SiteFooter.astro";
 import ContactDrawer from "@/components/contact/ContactDrawer";
-import { getLang } from "@/i18n/ui";
-import "@/styles/site-fonts.css";
-import "@/styles/site-tokens.css";
-import "@/styles/site.css";
-interface Props { title: string; description: string; home?: boolean; ogType?: string; publishedTime?: string; author?: string; ogImage?: string; ogImageAlt?: string; }
-const { title, description, home = false, ogImageAlt = "Nuro. Learning support that adapts to how you learn.", ...meta } = Astro.props;
+import WaitlistDialog from "@/components/brand/waitlist/WaitlistDialog";
+import EditorialPage from "@/components/site/EditorialPage.astro";
+import { getLang, localizePath, switchLangPath } from "@/i18n/ui";
+import { footer, header, invitation } from "@/atlas/page.mjs";
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+  ogType?: string;
+  publishedTime?: string;
+  author?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+const { home = false, ...meta } = Astro.props;
 const lang = getLang(Astro.url);
+const alternate = switchLangPath(Astro.url.pathname, lang === "en" ? "sv" : "en");
+const root = home ? "" : localizePath("/", lang);
 ---
-<Layout title={title} description={description} refreshed ogImageAlt={ogImageAlt} {...meta}>
-  <div class="nuro-birth-page nuro-about-page" data-theme="light" data-home={home} data-vaul-drawer-wrapper>
-    <SiteHeader home={home} />
-    <slot />
-    <SiteFooter />
+<Layout {...meta} ogImageAlt={meta.ogImageAlt ?? "Nuro. Learning support that adapts to how you learn."}>
+  <Fragment set:html={header(lang, alternate, root)} />
+  {home ? <slot /> : <EditorialPage><slot /></EditorialPage>}
+  <div class="closing">
+    {home && <Fragment set:html={invitation(lang)} />}
+    <Fragment set:html={footer(lang, alternate, root)} />
   </div>
+  <noscript><p class="wrap"><a href="mailto:hello@nuroai.dev">{lang === "sv" ? "Kontakta oss" : "Contact us"} · hello@nuroai.dev</a></p></noscript>
+  <WaitlistDialog lang={lang} client:load />
   <ContactDrawer lang={lang} client:load />
 </Layout>

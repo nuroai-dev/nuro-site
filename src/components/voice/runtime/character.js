@@ -82,10 +82,28 @@ export function createNuroCharacter(canvas, { onReady, onError, materialFactory=
   }
   function leave() { gaze.x = 0; gaze.y = 0; }
   canvas.addEventListener('pointermove', pointer); canvas.addEventListener('pointerleave', leave);
+  // The fragment shader is fill-rate limited on software renderers. Only
+  // reduce the backing buffer after sustained slow frames. Leave CSS size,
+  // proportions, expression timing and motion preferences alone.
+  let sampleCount=0, sampleMs=0
+  function tuneQuality(elapsed){
+    if(reduced||paused||!Number.isFinite(elapsed)||elapsed<.002||elapsed>.18)return
+    sampleMs+=elapsed; sampleCount++
+    if(sampleMs<.5||sampleCount<8)return
+    const avg=sampleMs/sampleCount
+    const current=renderer.getPixelRatio()
+    if(avg>.035&&current>.91){
+      renderer.setPixelRatio(Math.max(.9,current*Math.sqrt(.022/avg)))
+    }
+    sampleCount=0;sampleMs=0
+  }
   function render(now) {
     frame=null;
     if (disposed) return;
-    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    if(assetState==='ready'&&!document.hidden)tuneQuality((now-last)*.001)
+    // A resize or resume callback can run after the browser stamped this frame.
+    // Negative elapsed time would drive the glass colour interpolation backwards.
+    const dt = Math.max(0, Math.min((now - last) / 1000, 0.05)); last = now;
     if (!document.hidden&&!paused) {
       time += dt; phaseTime += dt;
       const gesture=gestures.tick(dt,reduced),activeGesture=gestures.snapshot();

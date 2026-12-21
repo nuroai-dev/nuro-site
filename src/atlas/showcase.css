@@ -1,0 +1,547 @@
+.featureHeading,
+.groupLinks,
+.sourceLabel,
+.sentBy,
+.attachment,
+.audioMain,
+.listenLine,
+.picks,
+.studentLine,
+.buddyLine {
+  display: flex;
+  align-items: center;
+}
+.featureHeading {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(28px, 3vw, 60px);
+}
+.groupLinks {
+  flex-wrap: wrap;
+  gap: clamp(20px, 2vw, 34px);
+  align-self: flex-end;
+  font-size: clamp(15px, 1.14vw, 19px);
+  letter-spacing: -0.03em;
+}
+.groupLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  min-height: 44px;
+  white-space: nowrap;
+  color: #b7b7c0;
+  transition: color 0.26s;
+}
+.groupLinks a:is(:hover, :focus-visible) {
+  color: white;
+}
+.groupLinks .icon {
+  width: 1em;
+  transition: transform 0.35s var(--ease);
+}
+.groupLinks a:hover .icon {
+  transform: translateY(3px);
+}
+@media (max-width: 520px) {
+  .groupLinks {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+}
+.examples .featureArt {
+  --note: clamp(14px, 4.7cqw, 19px);
+  --small: clamp(13px, 4cqw, 17px);
+  --title: clamp(20px, 6.8cqw, 30px);
+  --pane: linear-gradient(127deg, #292a33, #17171e);
+}
+.featureArt h3 {
+  font: 400 var(--title)/1.08 var(--face);
+  letter-spacing: -0.036em;
+}
+.features .picks button,
+.features .trySource {
+  font-size: var(--small);
+  letter-spacing: -0.023em;
+  border-radius: 30px;
+  padding: 0 clamp(10px, 3.8cqw, 20px);
+  background: #ffffff0d;
+  color: #f0f0f4;
+  transition:
+    color 0.26s,
+    background 0.26s,
+    transform 0.26s;
+}
+.features .picks {
+  justify-content: center;
+  gap: 5px;
+}
+.features .picks button[aria-pressed="true"],
+.features :is(.trySource, .toggleAudio) {
+  background: #f7f7fa;
+  color: #17171b;
+}
+.features .trySource {
+  display: flex;
+  gap: 0.62em;
+  padding: 0 20px;
+}
+.features .picks button:active,
+.features .trySource:active,
+.featureArt .toggleAudio:active {
+  transform: scale(0.956);
+}
+@media (hover: hover) {
+  .features :is(.picks button:not([aria-pressed="true"]), .clipList button, .assignmentSteps button):hover {
+    background: #ffffff1a;
+  }
+  .trySource:hover .arrow {
+    translate: 3px;
+  }
+  .features .trySource:hover {
+    background: #e5e9fe;
+  }
+}
+.featureArt .sourceLabel {
+  color: #c2c2d2;
+  letter-spacing: -0.018em;
+  font-weight: 500;
+  font-size: var(--small);
+  gap: 9px;
+}
+.personal {
+  position: relative;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 39%, #2d264d 0, #131328 44%, #06060c 84%);
+  height: 100%;
+  width: 100%;
+  text-align: center;
+}
+.personal canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: translateY(-10%) scale(1.09);
+  transition: transform 650ms var(--ease);
+}
+.personal h3 {
+  position: absolute;
+  top: 76%;
+  width: 100%;
+  font: 400 clamp(28px, 9.2cqw, 38px)/1.08 var(--face);
+  letter-spacing: -0.035em;
+  transform: translateY(-50%);
+  transition:
+    transform 450ms var(--ease),
+    opacity 240ms;
+}
+.personal button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  z-index: 1;
+}
+.personal .plus {
+  position: absolute;
+  right: 4.5%;
+  bottom: 4%;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 50%;
+  background: #ffffff1a;
+  transition:
+    transform 480ms var(--ease),
+    background 240ms;
+}
+.personal button:is(:hover, :focus-visible) .plus {
+  background: #ffffff30;
+}
+.personal dl {
+  position: absolute;
+  inset: 33% 7% 13%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  visibility: hidden;
+  clip-path: inset(0 0 100%);
+  transform: translateY(14%);
+  transition:
+    transform 400ms var(--ease),
+    clip-path 300ms var(--ease),
+    visibility 0s 300ms;
+}
+.personal dt {
+  color: #c8c0eb;
+  font-size: clamp(14px, 4.4cqw, 17px);
+  margin-bottom: 0.4em;
+}
+.personal dd {
+  margin: 0;
+  font: 400 clamp(20px, 6.55cqw, 26px)/1.14 var(--face);
+  text-wrap: balance;
+  letter-spacing: -0.03em;
+}
+.personal dd + dt {
+  margin-top: 1.35em;
+}
+.personal:has([aria-expanded="true"]) canvas {
+  transform: translateY(-32%) scale(0.44);
+}
+.personal:has([aria-expanded="true"]) h3 {
+  transform: translateY(-150%) scale(0.85);
+  opacity: 0;
+}
+.personal [aria-expanded="true"] .plus {
+  transform: rotate(45deg);
+}
+.personal [aria-expanded="true"] + dl,
+html:not(.ready) .personal dl {
+  visibility: visible;
+  clip-path: inset(0);
+  transform: none;
+  transition:
+    transform 520ms var(--ease) 130ms,
+    clip-path 520ms var(--ease) 130ms;
+}
+html:not(.ready) .personal h3 {
+  top: 21%;
+}
+[data-demo="chat"] .featureArt {
+  background:
+    radial-gradient(ellipse at 96% 0%, #584569 0%, #231d30 48%, transparent 84%),
+    linear-gradient(53deg, #202c52, #10131c);
+}
+.chatExample {
+  width: 88%;
+  height: 86%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  font-size: clamp(16px, 3.42cqw, 24px);
+  letter-spacing: -0.024em;
+  line-height: 1.35;
+}
+.studentLine {
+  border-radius: 1.35em 1.35em 0.38em 1.35em;
+  align-self: flex-end;
+  padding: 0.68em 1em;
+  background: linear-gradient(128deg, #edf0ff, #ddcdf6);
+  color: #16161a;
+}
+.buddyLine {
+  align-items: flex-start;
+  gap: 3%;
+  min-height: 4.2em;
+  margin: 4% 0;
+}
+.buddyLine img {
+  width: 11%;
+  height: auto;
+  filter: drop-shadow(0 5px 16px #b19afe38);
+}
+.buddyLine p {
+  max-width: 32ch;
+  text-wrap: pretty;
+}
+.features .chatExample .picks {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px;
+}
+.features .chatExample .picks button {
+  font-size: clamp(13px, 2.38cqw, 17px);
+  padding-inline: 2.4cqw;
+  border: 1px solid #fff2;
+}
+[data-demo="teacher"] .featureArt {
+  background:
+    radial-gradient(ellipse 96% 115% at 112% 28%, #254b46, #76a79f 51%, #284842 52%, transparent 80%),
+    linear-gradient(30deg, #152623, #445a5e);
+}
+.paperDemo {
+  display: flex;
+  width: 88%;
+  height: 86%;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5%;
+}
+.paperStage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  justify-items: center;
+}
+.sourceFlip > div {
+  grid-area: 1/1;
+  transition:
+    clip-path 0.54s var(--ease),
+    scale 0.54s var(--ease),
+    rotate 0.54s var(--ease),
+    visibility 0.54s;
+  clip-path: inset(-35% -35% -35% -35%);
+}
+.sourceFlip > [inert] {
+  visibility: hidden;
+  scale: 0.91;
+}
+.sourceFlip > :first-child[inert] {
+  clip-path: inset(-35% -35% 135% -35%);
+  rotate: 4deg;
+}
+.sourceFlip > :last-child[inert] {
+  clip-path: inset(135% -35% -35% -35%);
+}
+.taskPreview,
+.assignmentSteps {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 15px 32px #0005;
+}
+.taskPreview,
+.assignmentSteps {
+  background: var(--pane);
+  padding: 4% 6%;
+  width: 96%;
+  height: 100%;
+  border: 1px solid #fff2;
+  border-radius: 18px;
+}
+.sentBy {
+  gap: 9px;
+  font-size: clamp(13px, 2.5cqw, 17px);
+}
+.sentBy span:first-child {
+  display: grid;
+  place-items: center;
+  width: 2.38em;
+  aspect-ratio: 1;
+  background: linear-gradient(125deg, #d4e4ff, #cbffe5);
+  color: #152025;
+  letter-spacing: -0.04em;
+  border-radius: 50%;
+}
+.sentBy span + span {
+  margin-left: auto;
+  color: #cbcbd3;
+}
+.taskPreview p {
+  font-size: clamp(15px, 2.92cqw, 20px);
+  color: #d0d0da;
+  line-height: 1.34;
+}
+.attachment {
+  font-size: clamp(13px, 2.52cqw, 17px);
+  gap: 0.45em;
+  letter-spacing: -0.02em;
+}
+.attachment img {
+  width: 2.05em;
+}
+.assignmentSteps {
+  width: 100%;
+  padding-block: 5%;
+}
+.assignmentSteps img {
+  width: 2.5em;
+}
+.assignmentSteps output {
+  margin-left: auto;
+}
+.features .assignmentSteps button {
+  display: flex;
+  gap: 0.68em;
+  text-align: left;
+  border-top: 1px solid #ffffff24;
+  line-height: 1.23;
+  font-size: clamp(14px, 3.94cqw, 19px);
+  flex: 1;
+}
+.assignmentSteps .sourceLabel {
+  padding-bottom: 4%;
+}
+.assignmentSteps button span {
+  width: 1.27em;
+  height: 1.27em;
+  border: 1px solid #ffffff61;
+  border-radius: 50%;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.assignmentSteps .icon {
+  width: 75%;
+  color: #191921;
+  visibility: hidden;
+}
+.assignmentSteps [aria-pressed="true"] span {
+  background: #ceceff;
+}
+.assignmentSteps [aria-pressed="true"] .icon {
+  visibility: visible;
+}
+.assignmentSteps[data-done] output {
+  color: #9df6d1;
+}
+.trySource .arrow {
+  transition:
+    transform 0.4s var(--ease),
+    translate 0.34s;
+}
+[data-open] .trySource .icon {
+  transform: rotate(-180deg);
+}
+.soundSample {
+  display: flex;
+  align-items: center;
+  width: 86%;
+  height: 86%;
+  margin: auto;
+  font-variant-numeric: tabular-nums;
+}
+.lecture {
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(ellipse at 38% 30%, #3f253752, transparent 71%);
+}
+[data-demo="recording"] .featureArt {
+  background: linear-gradient(143deg, #211b2a, #0d0d12 80%);
+}
+.lecture .sourceLabel i {
+  background: #ff858e;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+}
+.features .lecture .picks {
+  align-self: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+}
+.features .lecture .picks button {
+  font-size: clamp(13px, 3.8cqw, 17px);
+}
+.audioMain {
+  width: 100%;
+  gap: 16px;
+}
+.toggleAudio {
+  width: clamp(44px, 13cqw, 60px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex: none;
+}
+.toggleAudio .icon {
+  fill: currentColor;
+  width: 19px;
+}
+.soundSample:not([data-playing]) .pause,
+.soundSample[data-playing] .play {
+  display: none;
+}
+.soundTrace {
+  position: relative;
+  flex: 1;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.soundTrace i {
+  width: 1%;
+  min-height: 4px;
+  border-radius: 4px;
+  background: #c9b9d1;
+}
+.soundTrace::after {
+  content: "";
+  height: 100%;
+  width: 2px;
+  position: absolute;
+  left: var(--played, 0%);
+  background: #ff89ad;
+  box-shadow: 0 0 7px #fe6579;
+}
+.listenLine {
+  width: 100%;
+  gap: 9px;
+  color: #c1bdcc;
+  font-size: 13px;
+}
+.listenLine i {
+  flex: 1;
+  height: 2px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #fff var(--played, 0%), #fff3 0);
+}
+.clipList {
+  width: 100%;
+}
+.features .clipList button {
+  display: flex;
+  gap: 0.75em;
+  color: #c1c1cf;
+  width: 100%;
+  font-size: clamp(14px, 4.65cqw, 18px);
+  border-top: 1px solid #ffffff1f;
+  line-height: 1.16;
+}
+.clipList button span {
+  font-size: 0.87em;
+  color: inherit;
+  font-weight: 450;
+}
+.features .clipList [aria-current="step"] {
+  color: white;
+}
+.features .clipList [aria-current="step"] span {
+  color: #ffb6dc;
+}
+.clipText {
+  min-height: 132px;
+  width: 100%;
+  font-size: clamp(15px, 4.7cqw, 19px);
+  color: #e2dce7;
+  line-height: 1.31;
+}
+@media (max-width: 999px) {
+  .featureHeading {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+  .groupLinks {
+    align-self: flex-start;
+    gap: 0 clamp(12px, 3vw, 25px);
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+}
+@container (min-width: 560px) {
+  .personal canvas {
+    width: 56%;
+    transform: scale(0.94);
+  }
+  .personal h3 {
+    top: 50%;
+    left: 50%;
+    width: 45%;
+  }
+  .personal:has([aria-expanded="true"]) canvas {
+    transform: scale(0.76);
+  }
+  .personal dl {
+    inset: 9% 7% 13% 48%;
+  }
+}

@@ -1,18 +1,6 @@
 ---
-// Root layout: the <html> shell (SPEC §4 Meta) with self-hosted fonts, global CSS, metadata/OG
-// and the motion runtime. Variable fonts: one woff2 per family per subset, picked via unicode-range.
-import "@fontsource-variable/ibm-plex-sans/wght.css";
-import "@fontsource-variable/inter/wght.css";
-import "@fontsource-variable/jetbrains-mono/wght.css";
-import "@/styles/globals.css";
-
-// Above-the-fold latin font files, preloaded so the hero never swaps from the fallback font.
-// Same files the @font-face rules reference, so Vite dedupes them to one asset.
-import plexLatinHref from
-  "@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url";
-import interLatinHref from
-  "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-
+// All public pages share the same metadata, language selection and indexing rules.
+import "@/atlas/design.css";
 import { getLang, canonicalPath, canonicalUrl, hreflangUrls, SITE_URL } from "@/i18n/ui";
 import { LANG_CHOICE_KEY } from "@/i18n/lang-choice";
 
@@ -21,7 +9,6 @@ const DEFAULT_DESCRIPTION =
   "Nuro helps Swedish schools support neurodiverse students with ADHD, Autism, and Dyslexia. AI-powered lesson adaptation that meets Skollagen requirements.";
 
 interface Props {
-  refreshed?: boolean;
   title?: string;
   description?: string;
   ogType?: string;
@@ -32,7 +19,6 @@ interface Props {
 }
 
 const {
-  refreshed = false,
   title = DEFAULT_TITLE,
   description = DEFAULT_DESCRIPTION,
   ogType = "website",
@@ -131,10 +117,10 @@ const STRUCTURED_DATA = {
 ---
 
 <!doctype html>
-<html lang={LANG}>
+<html lang={LANG} data-pair="8">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     {/* First thing in head so a Swedish visitor leaves / before any English is painted.
         A choice made with the footer switch wins over the browser's languages. */}
     {IS_EN_HOME && (
@@ -161,14 +147,14 @@ const STRUCTURED_DATA = {
         system fallback (which would reflow the H1 mid blur-in). */}
     <link
       rel="preload"
-      href={refreshed ? "/fonts/geist-latin.woff2" : plexLatinHref}
+      href={"/fonts/pairings/plus-jakarta-sans.woff2"}
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href={refreshed ? "/fonts/helvetica-now-display-400.woff2" : interLatinHref}
+      href={"/fonts/pairings/dm-sans.woff2"}
       as="font"
       type="font/woff2"
       crossorigin
@@ -177,7 +163,7 @@ const STRUCTURED_DATA = {
     <title>{TITLE}</title>
     <meta name="description" content={DESCRIPTION} />
 
-    <meta name="theme-color" content={refreshed ? "#ffffff" : "#FAF7F2"} />
+    <meta name="theme-color" content="#ffffff" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content={OG_LOCALE} />
@@ -205,17 +191,9 @@ const STRUCTURED_DATA = {
       set:html={JSON.stringify(STRUCTURED_DATA)}
     />
 
-    {/* Runs before paint: marks JS as available so the reveal motion gates
-        its hidden initial state on [data-js]. */}
-    <script is:inline>
-      document.documentElement.dataset.js = "1";
-    </script>
   </head>
-  <body class:list={{ "site-refreshed": refreshed }}>
-    <a class="skip-link" href="#main-content">{LANG === "sv" ? "Hoppa till huvudinnehållet" : "Skip to main content"}</a>
+  <body id="top">
+    <a class="skip" href="#main-content">{LANG === "sv" ? "Hoppa till huvudinnehållet" : "Skip to main content"}</a>
     <slot />
-    <script>
-      import "@/scripts/motion";
-    </script>
   </body>
 </html>

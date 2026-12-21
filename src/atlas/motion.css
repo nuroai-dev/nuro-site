@@ -1,0 +1,107 @@
+@keyframes rise {
+  from {
+    transform: translateY(17px);
+    opacity: 0;
+  }
+}
+@keyframes glide {
+  from {
+    transform: translateY(16px) scale(0.99);
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-still]):not(:has(.inspectApp)) {
+    scroll-behavior: smooth;
+  }
+  html:not([data-still]) :is(.panel, .rolecopy > div, dialog[open]) {
+    animation: rise 0.52s var(--ease) both;
+  }
+  html:not([data-still]) .entered :is(h2, .prose, .guide, figure) {
+    animation: glide 0.95s var(--ease) backwards;
+  }
+  html:not([data-still]) .entered .prose {
+    animation-delay: 0.09s;
+  }
+  html:not([data-still]) .entered .prose + .prose {
+    animation-delay: 0.16s;
+  }
+  .cinema.entered .portraits {
+    animation: glide 1s var(--ease);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:after,
+  *:before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+[data-still] *,
+[data-still] *:before,
+[data-still] *:after {
+  animation: none !important;
+  transition: none !important;
+}
+header .logoMark {
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  dialog {
+    padding: 25px;
+  }
+}
+.hero {
+  overflow: visible;
+}
+.playback {
+  opacity: var(--controls, 1);
+}
+/* Hold the heading, stage and canvas in the viewport from the same
+   first frame. No transform has to chase asynchronously scrolled content. */
+#overture.continuous {
+  background: white;
+}
+.continuous .world {
+  z-index: 3;
+}
+.continuous .hero {
+  position: sticky;
+  top: 0;
+  background: transparent;
+  pointer-events: none;
+  z-index: 4;
+}
+.continuous .hero::before {
+  will-change: opacity;
+}
+.continuous :is(.playback, .intro, .air:not([data-lesson])):not([inert]) {
+  pointer-events: auto;
+}
+.continuous .air[data-lesson] {
+  pointer-events: none;
+}
+.cinematic .track {
+  position: absolute;
+  inset: calc(-1 * var(--start-y, 100svh)) 0 0;
+}
+.cinematic .movie .rail {
+  will-change: opacity;
+}
+.cinematic .movie .rail[inert] {
+  visibility: hidden;
+}
+.continuous .intro {
+  will-change: opacity, transform;
+}
+.continuous .world,
+.continuous .intro {
+  backface-visibility: hidden;
+}
+.continuous .air .shade {
+  opacity: var(--ground, 1);
+}
+.air[data-lesson] {
+  pointer-events: none;
+}

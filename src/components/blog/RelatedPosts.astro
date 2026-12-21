@@ -9,7 +9,6 @@ import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import BlogCard from "@/components/blog/BlogCard.astro";
 import Reveal from "@/components/motion/Reveal.astro";
-import styles from "@/components/blog/blog.module.css";
 import { getLang } from "@/i18n/ui";
 
 interface Props {
@@ -39,12 +38,12 @@ const related = others
 
 {
   related.length > 0 && (
-    <section class={styles.relatedSection} aria-label={heading}>
-      <div class={styles.container}>
-        <Reveal as="h2" class={styles.relatedHeading}>
+    <section class="blog-relatedSection" aria-label={heading}>
+      <div class="blog-container">
+        <Reveal as="h2" class="blog-relatedHeading">
           {heading}
         </Reveal>
-        <div class={styles.grid}>
+        <div class="blog-grid">
           {related.map((p, i) => (
             <Reveal delay={Math.min(i, 3) * 0.05}>
               <BlogCard post={p} />

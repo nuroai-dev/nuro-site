@@ -20,7 +20,6 @@
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import Reveal from "@/components/motion/Reveal.astro";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema.astro";
-import styles from "@/components/glossary/glossary.module.css";
 import { getLang } from "@/i18n/ui";
 
 const lang = getLang(Astro.url);
@@ -405,28 +404,28 @@ const faqSchema = {
 >
   <BreadcrumbSchema name={chrome.eyebrow} pageType="CollectionPage" />
   <main id="main-content" tabindex="-1">
-    <section class={styles.section}>
-      <div class={styles.container}>
-        <Reveal as="span" eager class={styles.eyebrow}>{chrome.eyebrow}</Reveal>
-        <Reveal as="h1" eager delay={0.06} class={styles.heading}>
+    <section class="guide-section">
+      <div class="guide-container">
+        <Reveal as="span" eager class="guide-eyebrow">{chrome.eyebrow}</Reveal>
+        <Reveal as="h1" eager delay={0.06} class="guide-heading">
           {chrome.heading}
         </Reveal>
-        <Reveal as="p" eager delay={0.1} class={styles.intro}>
+        <Reveal as="p" eager delay={0.1} class="guide-intro">
           {chrome.intro}
         </Reveal>
 
         {
           groupOrder.map((g) => (
             <>
-              <Reveal as="h2" class={styles.groupHead}>
+              <Reveal as="h2" class="guide-groupHead">
                 {chrome.groups[g]}
               </Reveal>
-              <div class={styles.list}>
+              <div class="guide-list">
                 {faqsIn(g).map((f) => (
-                  <div class={styles.item} id={f.id}>
-                    <h3 class={styles.term}>{f.q[lang]}</h3>
-                    <p class={styles.def}>{f.a[lang]}</p>
-                    <a class={styles.readMore} href={`${blogBase}/${f.slug}`}>
+                  <div class="guide-item" id={f.id}>
+                    <h3 class="guide-term">{f.q[lang]}</h3>
+                    <p class="guide-def">{f.a[lang]}</p>
+                    <a class="guide-readMore" href={`${blogBase}/${f.slug}`}>
                       {chrome.readMore} →
                     </a>
                   </div>

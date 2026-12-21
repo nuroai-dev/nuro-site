@@ -5,7 +5,6 @@
  * links to the post.
  */
 import type { CollectionEntry } from "astro:content";
-import styles from "./blog.module.css";
 import { getLang } from "@/i18n/ui";
 import { tagSlug, tagLabel } from "@/lib/blog-tags";
 
@@ -37,40 +36,40 @@ const tag =
 const fallbackLabel = tag ? tagLabel(tagSlug(tag), lang) : "Nuro";
 ---
 
-<a class={styles.card} href={href}>
-  <div class={styles.media}>
+<a class="blog-card" href={href}>
+  <div class="blog-media">
     {
       post.data.heroImage ? (
         <img
-          class={styles.image}
+          class="blog-image"
           src={post.data.heroImage}
           alt=""
           loading="lazy"
         />
       ) : (
-        <div class={styles.mediaFallback} aria-hidden="true">
-          <span class={styles.fallbackOutlet}>{fallbackLabel}</span>
+        <div class="blog-mediaFallback" aria-hidden="true">
+          <span class="blog-fallbackOutlet">{fallbackLabel}</span>
         </div>
       )
     }
   </div>
 
-  <div class={styles.body}>
-    <div class={styles.meta}>
-      <span class={styles.outlet}>{post.data.author}</span>
-      <span class={styles.dot} aria-hidden="true">·</span>
-      <time class={styles.date} datetime={post.data.pubDate.toISOString()}>
+  <div class="blog-body">
+    <div class="blog-meta">
+      <span class="blog-outlet">{post.data.author}</span>
+      <span class="blog-dot" aria-hidden="true">·</span>
+      <time class="blog-date" datetime={post.data.pubDate.toISOString()}>
         {dateLabel}
       </time>
     </div>
 
-    <h3 class={styles.title}>{post.data.title}</h3>
-    <p class={styles.tldr}>{post.data.description}</p>
+    <h3 class="blog-title">{post.data.title}</h3>
+    <p class="blog-tldr">{post.data.description}</p>
 
-    <span class={styles.readMore}>
+    <span class="blog-readMore">
       {readMore}
       <svg
-        class={styles.extIcon}
+        class="blog-extIcon"
         width="14"
         height="14"
         viewBox="0 0 24 24"
