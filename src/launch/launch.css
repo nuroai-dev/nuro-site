@@ -1174,3 +1174,19 @@ body > header,
     font-size: 18px;
   }
 }
+
+/* The header tools blend with whatever is behind them, like the logo: light on dark
+   pictures, dark on light pages, with no switch between two styles. */
+header .tools {
+  color: #fff;
+  --menu-hover: #ffffff20;
+  mix-blend-mode: difference;
+}
+header .tools .pill,
+header[data-night] .tools .pill {
+  background: #fff;
+  color: #000;
+}
+header .tools .pill:hover {
+  background: #d9d9d9;
+}
