@@ -461,52 +461,99 @@
   margin-top: 6px;
 }
 
-/* The section links sit behind the menu button at every width, not only on phones. */
+/* The section links sit behind the menu button at every width. On desktop the menu is the
+   same sheet as on phones: full width, large links, the page directory beside them. */
 @media (min-width: 941px) {
   .ready #navigation {
     display: none;
   }
   .ready [data-menu] #navigation {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    top: calc(var(--nav) - 6px);
-    right: var(--bar-edge);
-    left: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto) 1fr;
+    column-gap: 6%;
+    row-gap: 2px;
+    align-items: start;
+    top: var(--nav);
+    right: 0;
+    left: 0;
     height: auto;
-    min-width: 236px;
-    padding: 10px;
+    max-height: calc(100dvh - var(--nav));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px var(--bar-edge) 44px;
     transform: none;
-    border-radius: 24px;
     background: #fff;
-    box-shadow:
-      0 0 0 1px #16162314,
-      0 30px 70px -28px #29224370;
-    font-size: 17px;
-  }
-  .ready [data-menu] #navigation > a {
-    justify-content: flex-start;
-    min-height: 48px;
-    padding-inline: 16px;
+    box-shadow: 0 24px 30px #29224318;
     color: var(--ink);
+    font-size: 28px;
   }
   .ready [data-menu] #navigation > a {
     position: relative;
-    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: fit-content;
+    min-height: 58px;
+    margin-inline-start: -20px;
+    padding-inline: 20px;
+    border-radius: 100px;
+    color: var(--ink);
+    line-height: 1;
     transition:
       background-color 0.2s var(--ease),
       padding 0.34s cubic-bezier(0.34, 1.4, 0.5, 1);
   }
+  .ready [data-menu] #navigation > a::after {
+    content: none;
+  }
   .ready [data-menu] #navigation > a:is(:hover, :focus-visible, :active) {
-    padding-left: 20px;
+    padding-left: 25px;
     background-color: #f0edfb;
   }
   .ready [data-menu] #navigation > a:active {
     background-color: #e6e1f8;
   }
-  .ready #navigation .language {
-    display: none;
+  .ready [data-menu] #navigation .moreLinks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 220px));
+    gap: 12px 40px;
+    grid-column: 2;
+    grid-row: 1 / 6;
+    padding: 12px 0 0;
+    font-size: 18px;
+    font-weight: 450;
+  }
+  .ready [data-menu] #navigation .moreLinks strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 450;
+  }
+  .ready [data-menu] #navigation .moreLinks a {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    margin-inline-start: -14px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    color: var(--ink);
+    transition: background-color 0.2s var(--ease);
+  }
+  .ready [data-menu] #navigation .moreLinks a:is(:hover, :focus-visible) {
+    background-color: #f0edfb;
+  }
+  .ready [data-menu] #navigation .language {
+    display: flex;
+    align-self: start;
+    justify-content: flex-start;
+    width: fit-content;
+    min-height: 44px;
+    margin-top: 10px;
+    color: var(--ink);
+    font-size: 16px;
   }
   .menu.circle {
     position: relative;
@@ -552,11 +599,12 @@
 }
 @media (min-width: 941px) and (prefers-reduced-motion: no-preference) {
   .ready [data-menu] #navigation {
-    animation: menuIn 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-    transform-origin: 100% 0;
+    animation: unfold 0.47s var(--ease) both;
   }
-  .ready [data-menu] #navigation > a {
-    animation: stepIn 0.36s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  .ready [data-menu] #navigation > a,
+  .ready [data-menu] #navigation .moreLinks,
+  .ready [data-menu] #navigation .language {
+    animation: stepIn 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   }
   .ready [data-menu] #navigation > a:nth-child(2) {
     animation-delay: 45ms;
@@ -564,8 +612,12 @@
   .ready [data-menu] #navigation > a:nth-child(3) {
     animation-delay: 90ms;
   }
-  .ready [data-menu] #navigation > a:nth-child(4) {
+  .ready [data-menu] #navigation > a:nth-child(4),
+  .ready [data-menu] #navigation .moreLinks {
     animation-delay: 135ms;
+  }
+  .ready [data-menu] #navigation .language {
+    animation-delay: 180ms;
   }
 }
 @keyframes menuIn {
@@ -1160,14 +1212,6 @@ body > header,
 }
 .storyLink:is(:hover, :focus-visible) .icon {
   transform: translateX(4px);
-}
-@media (min-width: 941px) {
-  .ready [data-menu] #navigation > a {
-    display: flex;
-    align-items: center;
-    border-radius: 100px;
-    line-height: 1;
-  }
 }
 @media (min-width: 601px) {
   .footNav nav a {
