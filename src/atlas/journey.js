@@ -220,6 +220,12 @@ export function mountJourney(section, { lang }, actor) {
     if (!cinema) return;
     scrollTo({ top: top + track.distance(n), behavior: "smooth" });
   }
+  // Where each step rests on the page, for the lesson's own autoplay (lesson-auto.js).
+  window.nuroLesson = {
+    get stops() {
+      return cinema ? waypoints.map((n) => top + track.distance(n)) : [];
+    },
+  };
   // Use the OS picker for direct jumps. The same stops drive the two
   // adjacent controls and the label when navigating with native scrolling.
   let selected = -1;
