@@ -60,6 +60,11 @@ function joinBox(c, id) {
    <p class="joinAsk" tabindex="-1" data-type data-live="${f.doneTitle}" data-preview="${f.previewTitle}"></p>
    <p class="joinSub" data-live="${f.doneText}" data-preview="${f.previewText}"></p>
    <div class="joinReceipt"><span class="joinTick">${check}</span><div><p data-live="${f.receipt}" data-preview="${f.receiptPreview}"></p><strong></strong></div></div>
+   <form class="joinComment" hidden>
+    <label for="${id}-comment">${f.commentLabel}</label>
+    <textarea id="${id}-comment" name="message" rows="3" maxlength="900" placeholder="${f.commentPlaceholder}" aria-describedby="${id}-comment-note"></textarea>
+    <div class="joinCommentFoot"><p class="joinCommentNote" id="${id}-comment-note" role="status" data-hint="${f.commentHint}" data-sent="${f.commentSent}" data-failed="${f.failed}">${f.commentHint}</p><button class="joinNext" type="submit" data-quiet disabled><span>${f.send}</span>${icon("arrow")}</button></div>
+   </form>
    <button type="button" class="plain joinRestart">${icon("repeat")}${f.restart}</button>
   </div>
  </div>

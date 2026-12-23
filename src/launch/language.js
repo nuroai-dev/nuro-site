@@ -23,6 +23,8 @@ const WORDS = [
   "data-pause",
   "data-invalid",
   "data-failed",
+  "data-hint",
+  "data-sent",
 ];
 const LEAVE = new Set(["SCRIPT", "STYLE", "IFRAME", "CANVAS", "VIDEO", "svg"]);
 const EASE = "cubic-bezier(.22,.9,.3,1)";
