@@ -1237,3 +1237,50 @@ header .toolsBlend > .language {
 header .toolsBlend > :not(.language) {
   visibility: hidden;
 }
+
+/* Desktop menu sheet, second pass: one white panel from the very top (the header sits on it,
+   no strip of page showing through above), the page dimmed behind, links left and the page
+   directory right, like the header's own logo-left / tools-right. */
+@media (min-width: 941px) {
+  .ready header[data-menu] .bar > #navigation {
+    top: 0;
+    z-index: 9;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 48px;
+    max-height: 100dvh;
+    padding: calc(var(--nav) + 18px) var(--bar-edge) 30px;
+    border-radius: 0 0 28px 28px;
+    box-shadow:
+      0 30px 60px -30px #1b163a59,
+      0 0 0 100vmax #0c0b1a47;
+    font-size: 32px;
+  }
+  .ready header[data-menu] .bar > #navigation > a {
+    min-height: 62px;
+  }
+  .ready header[data-menu] .bar > #navigation .moreLinks {
+    grid-template-columns: repeat(2, 190px);
+    gap: 12px 24px;
+    justify-self: end;
+    padding-top: 10px;
+  }
+  header[data-menu][data-night] .tools:not(.toolsBlend) {
+    color: var(--ink);
+    --menu-hover: #17171b14;
+  }
+}
+@media (min-width: 941px) and (prefers-reduced-motion: no-preference) {
+  .ready header[data-menu] .bar > #navigation {
+    animation: sheetDrop 0.5s var(--ease) both;
+  }
+}
+@keyframes sheetDrop {
+  from {
+    clip-path: inset(0 -100vmax 100% -100vmax);
+    translate: 0 -6px;
+  }
+  to {
+    clip-path: inset(0 -100vmax -100vmax -100vmax);
+    translate: 0;
+  }
+}
