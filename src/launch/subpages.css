@@ -112,3 +112,139 @@ main#main-content
     hyphens: auto;
   }
 }
+
+/* Press list: the whole row is the link. Hover fills the row, the arrow swaps through. */
+main#main-content .press-row {
+  position: relative;
+  isolation: isolate;
+}
+main#main-content .press-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -28px;
+  z-index: -1;
+  border-radius: 22px;
+  background: #f1f0f7;
+  opacity: 0;
+  transform: scale(0.985);
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+main#main-content .press-row > div > a {
+  position: static;
+}
+main#main-content .press-row > div > a::after {
+  content: "";
+  position: absolute;
+  inset: 0 -28px;
+  border-radius: 22px;
+}
+main#main-content .press-row > div > a:focus-visible {
+  outline: none;
+}
+main#main-content .press-row > div > a:focus-visible::after {
+  outline: 2px solid #6c55e0;
+  outline-offset: 2px;
+}
+main#main-content .press-row a:hover h2 {
+  text-decoration: none;
+}
+main#main-content .press-row:has(a:focus-visible)::before {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  main#main-content .press-row:has(a:hover)::before {
+    opacity: 1;
+    transform: none;
+  }
+  main#main-content .press-row:has(a:active)::before {
+    background: #e9e7f3;
+  }
+}
+@keyframes pressArrow {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(var(--out-x), var(--out-y));
+    opacity: 0;
+  }
+  46% {
+    transform: translate(var(--in-x), var(--in-y));
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+main#main-content .press-row > .press-arrow {
+  --out-x: 12px;
+  --out-y: -12px;
+  --in-x: -12px;
+  --in-y: 12px;
+}
+main#main-content .press-row > .press-arrow[data-direction="right"] {
+  --out-x: 14px;
+  --out-y: 0px;
+  --in-x: -14px;
+  --in-y: 0px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  main#main-content .press-row:has(a:hover) > .press-arrow {
+    transform: none;
+    animation: pressArrow 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (max-width: 700px) {
+  main#main-content .press-row::before,
+  main#main-content .press-row > div > a::after {
+    inset: 0 -12px;
+    border-radius: 16px;
+  }
+}
+
+/* Text links are pills: the same hover as the plain buttons on the front page. */
+main#main-content :is(.site-text-link, .about-text-link) {
+  padding: 0 18px;
+  margin-inline: -18px;
+  border-radius: 100px;
+  transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+main#main-content :is(.site-text-link, .about-text-link):focus-visible {
+  background-color: #17171b0f;
+}
+@media (hover: hover) {
+  main#main-content :is(.site-text-link, .about-text-link):hover {
+    background-color: #17171b0f;
+  }
+}
+
+/* Highlighted words in page headlines carry the front page's drifting Nuro gradient. */
+main#main-content :is(.site-title, .about-hero h1) > span {
+  color: #b9a4ff;
+  background: linear-gradient(100deg, #93baff, #b9a4ff 18%, #e3b0e0 34%, #ffb5d8 50%, #e3b0e0 66%, #b9a4ff 82%, #93baff) 0 0/300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 0.14em;
+}
+@keyframes headlineDrift {
+  to {
+    background-position: 150% 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main#main-content :is(.site-title, .about-hero h1) > span {
+    animation: headlineDrift 9s linear infinite;
+  }
+}
+
+/* The fill is the hover signal; the words keep their ink. */
+main#main-content .press-row > div > a:is(:hover, :focus-visible),
+main#main-content :is(.site-text-link, .about-text-link):is(:hover, :focus-visible) {
+  color: var(--birth-ink, #17171b);
+}
