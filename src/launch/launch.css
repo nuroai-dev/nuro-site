@@ -1175,18 +1175,21 @@ body > header,
   }
 }
 
-/* The header tools blend with whatever is behind them, like the logo: light on dark
-   pictures, dark on light pages, with no switch between two styles. */
-header .tools {
+/* The language link blends with whatever is behind it, like the logo. A blend only reaches
+   the page from its own fixed layer, so the link sits in a second copy of the tools row
+   whose other items are invisible and only keep its place. */
+header .tools:not(.toolsBlend) > .language {
+  visibility: hidden;
+}
+header .toolsBlend {
   color: #fff;
   --menu-hover: #ffffff20;
   mix-blend-mode: difference;
+  pointer-events: none;
 }
-header .tools .pill,
-header[data-night] .tools .pill {
-  background: #fff;
-  color: #000;
+header .toolsBlend > .language {
+  pointer-events: auto;
 }
-header .tools .pill:hover {
-  background: #d9d9d9;
+header .toolsBlend > :not(.language) {
+  visibility: hidden;
 }

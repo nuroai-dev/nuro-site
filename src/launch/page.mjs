@@ -127,6 +127,7 @@ export function header(lang, alternate, home = "") {
  <a href="${home || "#top"}" class="logo">${headerLogo}</a>
  <nav id="navigation" aria-label="${c.navLabel}">${links(c, home)}${mobileLinks(c, home)}${language(c, alternate)}</nav>
  <div class="tools">${language(c, alternate)}${join(c, home)}<button class="menu circle js" aria-expanded="false" aria-controls="navigation" aria-label="${c.menu}"></button></div>
+ <div class="tools toolsBlend">${language(c, alternate)}<span class="pill join" aria-hidden="true">${c.join}${icon("arrow")}</span><span class="menu circle" aria-hidden="true"></span></div>
 </div></header>`;
 }
 
