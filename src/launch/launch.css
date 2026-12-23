@@ -465,9 +465,6 @@
    same sheet as on phones: full width, large links, the page directory beside them. */
 @media (min-width: 941px) {
   .ready #navigation {
-    display: none;
-  }
-  .ready [data-menu] #navigation {
     display: grid;
     grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
     grid-template-rows: repeat(4, auto) 1fr;
@@ -488,7 +485,7 @@
     color: var(--ink);
     font-size: 28px;
   }
-  .ready [data-menu] #navigation > a {
+  .ready #navigation > a {
     position: relative;
     display: flex;
     align-items: center;
@@ -504,17 +501,17 @@
       background-color 0.2s var(--ease),
       padding 0.34s cubic-bezier(0.34, 1.4, 0.5, 1);
   }
-  .ready [data-menu] #navigation > a::after {
+  .ready #navigation > a::after {
     content: none;
   }
-  .ready [data-menu] #navigation > a:is(:hover, :focus-visible, :active) {
+  .ready #navigation > a:is(:hover, :focus-visible, :active) {
     padding-left: 25px;
     background-color: #f0edfb;
   }
-  .ready [data-menu] #navigation > a:active {
+  .ready #navigation > a:active {
     background-color: #e6e1f8;
   }
-  .ready [data-menu] #navigation .moreLinks {
+  .ready #navigation .moreLinks {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 220px));
     gap: 12px 40px;
@@ -524,14 +521,14 @@
     font-size: 18px;
     font-weight: 450;
   }
-  .ready [data-menu] #navigation .moreLinks strong {
+  .ready #navigation .moreLinks strong {
     display: block;
     margin-bottom: 6px;
     color: var(--muted);
     font-size: 14px;
     font-weight: 450;
   }
-  .ready [data-menu] #navigation .moreLinks a {
+  .ready #navigation .moreLinks a {
     display: flex;
     align-items: center;
     width: fit-content;
@@ -542,10 +539,10 @@
     color: var(--ink);
     transition: background-color 0.2s var(--ease);
   }
-  .ready [data-menu] #navigation .moreLinks a:is(:hover, :focus-visible) {
+  .ready #navigation .moreLinks a:is(:hover, :focus-visible) {
     background-color: #f0edfb;
   }
-  .ready [data-menu] #navigation .language {
+  .ready #navigation .language {
     display: flex;
     align-self: start;
     justify-content: flex-start;
@@ -598,26 +595,24 @@
   }
 }
 @media (min-width: 941px) and (prefers-reduced-motion: no-preference) {
-  .ready [data-menu] #navigation {
-    animation: unfold 0.47s var(--ease) both;
-  }
   .ready [data-menu] #navigation > a,
   .ready [data-menu] #navigation .moreLinks,
   .ready [data-menu] #navigation .language {
-    animation: stepIn 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation: stepIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: 110ms;
   }
   .ready [data-menu] #navigation > a:nth-child(2) {
-    animation-delay: 45ms;
+    animation-delay: 160ms;
   }
   .ready [data-menu] #navigation > a:nth-child(3) {
-    animation-delay: 90ms;
+    animation-delay: 210ms;
   }
   .ready [data-menu] #navigation > a:nth-child(4),
   .ready [data-menu] #navigation .moreLinks {
-    animation-delay: 135ms;
+    animation-delay: 260ms;
   }
   .ready [data-menu] #navigation .language {
-    animation-delay: 180ms;
+    animation-delay: 310ms;
   }
 }
 @keyframes menuIn {
@@ -1242,7 +1237,7 @@ header .toolsBlend > :not(.language) {
    no strip of page showing through above), the page dimmed behind, links left and the page
    directory right, like the header's own logo-left / tools-right. */
 @media (min-width: 941px) {
-  .ready header[data-menu] .bar > #navigation {
+  .ready header .bar > #navigation {
     top: 0;
     z-index: 9;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1250,15 +1245,12 @@ header .toolsBlend > :not(.language) {
     max-height: 100dvh;
     padding: calc(var(--nav) + 18px) var(--bar-edge) 30px;
     border-radius: 0 0 28px 28px;
-    box-shadow:
-      0 30px 60px -30px #1b163a59,
-      0 0 0 100vmax #0c0b1a47;
     font-size: 32px;
   }
-  .ready header[data-menu] .bar > #navigation > a {
+  .ready header .bar > #navigation > a {
     min-height: 62px;
   }
-  .ready header[data-menu] .bar > #navigation .moreLinks {
+  .ready header .bar > #navigation .moreLinks {
     grid-template-columns: repeat(2, 190px);
     gap: 12px 24px;
     justify-self: end;
@@ -1269,18 +1261,71 @@ header .toolsBlend > :not(.language) {
     --menu-hover: #17171b14;
   }
 }
-@media (min-width: 941px) and (prefers-reduced-motion: no-preference) {
-  .ready header[data-menu] .bar > #navigation {
-    animation: sheetDrop 0.5s var(--ease) both;
+
+/* Desktop menu sheet, motion: the panel itself slides down out of the header and back up
+   again on close (the layout rules above apply to the closed sheet too, so it can leave),
+   and the page dim fades with it. */
+@media (min-width: 941px) {
+  .ready header .bar > #navigation {
+    box-shadow: 0 30px 60px -30px #1b163a59;
+    mix-blend-mode: normal;
+    clip-path: inset(0 0 -90px 0);
+    animation: none;
+  }
+  .ready header:not([data-menu]) .bar > #navigation {
+    display: none;
+    pointer-events: none;
+    clip-path: inset(0 0 100% 0);
+    translate: 0 -14px;
+  }
+  .ready header:not([data-menu]) .bar > #navigation > * {
+    opacity: 0;
+  }
+  header::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 8;
+    background: #0c0b1a47;
+    opacity: 0;
+    pointer-events: none;
+  }
+  header[data-menu]::before {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ready [data-menu] #navigation .moreLinks a::after,
+  .ready [data-menu] #navigation .moreLinks a::before {
+    content: none;
+  }
+  .ready [data-menu] #navigation .moreLinks a {
+    text-decoration: none;
+    background-image: none;
   }
 }
-@keyframes sheetDrop {
-  from {
-    clip-path: inset(0 -100vmax 100% -100vmax);
-    translate: 0 -6px;
+@media (min-width: 941px) and (prefers-reduced-motion: no-preference) {
+  .ready header .bar > #navigation {
+    transition:
+      clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.62s allow-discrete;
   }
-  to {
-    clip-path: inset(0 -100vmax -100vmax -100vmax);
-    translate: 0;
+  .ready header:not([data-menu]) .bar > #navigation {
+    transition:
+      clip-path 0.34s cubic-bezier(0.5, 0, 0.75, 0.2),
+      translate 0.34s cubic-bezier(0.5, 0, 0.75, 0.2),
+      display 0.34s allow-discrete;
+  }
+  .ready header:not([data-menu]) .bar > #navigation > * {
+    transition: opacity 0.18s;
+  }
+  @starting-style {
+    .ready header[data-menu] .bar > #navigation {
+      clip-path: inset(0 0 100% 0);
+      translate: 0 -14px;
+    }
+  }
+  header::before {
+    transition: opacity 0.45s var(--ease);
   }
 }
