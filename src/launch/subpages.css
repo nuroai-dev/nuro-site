@@ -268,3 +268,153 @@ main#main-content .career-role-mail:is(:hover, :focus-visible) {
   text-decoration: none;
   background-color: #17171b1f;
 }
+
+/* Blog article: one reading column. The signup card and the related list sit on the same column. */
+main#main-content .blog-section:has(.blog-article) {
+  padding-bottom: clamp(48px, 6vw, 84px);
+}
+main#main-content .blog-article {
+  max-width: 720px;
+}
+main#main-content .blog-article h1.blog-heading {
+  font-size: clamp(34px, 3.9vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: none;
+}
+main#main-content .blog-section .blog-article .blog-prose :is(p, li) {
+  font-size: 19px;
+  line-height: 1.7;
+  color: #33333b;
+}
+main#main-content .blog-prose h2 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 56px 0 20px;
+}
+main#main-content .blog-prose h3 {
+  font-size: 23px;
+}
+/* Links inside an article stay part of the sentence: a quiet underline, no pill. */
+main#main-content .blog-prose a:not([class]) {
+  background: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #17171b59;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 180ms ease;
+}
+main#main-content .blog-prose a:not([class]):is(:hover, :focus-visible) {
+  background: none;
+  color: var(--birth-ink, #17171b);
+  text-decoration-color: currentColor;
+}
+main#main-content .ctaWrap {
+  width: min(720px, 88%);
+  margin: 0 auto clamp(64px, 8vw, 104px);
+  padding: 0;
+  border: 0;
+}
+main#main-content .cta {
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: 28px;
+  background: linear-gradient(125deg, #edf2ff, #f2edff 52%, #fdeef6);
+}
+main#main-content .cta .eyebrow {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+}
+main#main-content .cta h2 {
+  font-size: clamp(25px, 2.5vw, 33px);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  margin: 10px 0 14px;
+  text-wrap: balance;
+}
+main#main-content .cta .body {
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 34em;
+}
+main#main-content .cta .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 26px;
+}
+main#main-content .cta .btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 100px;
+  font-size: 17px;
+  text-decoration: none;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+main#main-content .cta .btnPrimary:is(:hover, :focus-visible) {
+  transform: translateY(-1px);
+  color: #fff;
+}
+main#main-content .cta .btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 20px;
+  border-radius: 100px;
+  font-size: 17px;
+  color: var(--birth-ink, #17171b);
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+main#main-content .cta .btnSecondary:is(:hover, :focus-visible) {
+  background-color: #17171b12;
+  color: var(--birth-ink, #17171b);
+}
+main#main-content .blog-relatedSection {
+  padding-bottom: clamp(64px, 8vw, 110px);
+}
+main#main-content .blog-relatedSection .blog-container {
+  max-width: 720px;
+}
+main#main-content .blog-relatedSection .blog-relatedHeading {
+  margin: 0;
+}
+main#main-content .blog-relatedSection .blog-grid {
+  margin-top: 26px;
+}
+main#main-content .blog-relatedSection .blog-title {
+  font-size: 24px;
+  line-height: 1.2;
+}
+main#main-content .blog-relatedSection .blog-tldr {
+  font-size: 17px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+@media (max-width: 760px) {
+  main#main-content .blog-section .blog-article .blog-prose :is(p, li) {
+    font-size: 17.5px;
+    line-height: 1.68;
+  }
+  main#main-content .blog-prose h2 {
+    font-size: 26px;
+    margin-top: 44px;
+  }
+  main#main-content .ctaWrap {
+    width: calc(100% - 40px);
+  }
+  main#main-content .cta {
+    border-radius: 22px;
+  }
+  main#main-content .blog-relatedSection .blog-title {
+    font-size: 22px;
+  }
+}
