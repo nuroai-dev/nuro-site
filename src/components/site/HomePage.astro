@@ -1,21 +1,25 @@
 ---
+// The launch front page: the Exhale film, the signup on the page, and the sections under it.
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import LatestArticles from "@/components/blog/LatestArticles.astro";
-import { introduction, questions } from "@/atlas/page.mjs";
+import { home } from "@/launch/page.mjs";
+import { copy } from "@/launch/copy.mjs";
 import { getLang } from "@/i18n/ui";
-import "@/atlas/home.css";
+import { SITE_URL } from "@/i18n/ui";
 
 const lang = getLang(Astro.url);
-const title = lang === "sv" ? "Nuro | Jag anpassar ditt skolarbete efter dig" : "Nuro | I adapt your schoolwork to you";
-const description = lang === "sv" ? "Möt Nuro. Jag anpassar ditt skolarbete efter dina styrkor, behov, intressen och mål. Gå med på väntelistan." : "Meet Nuro. I adapt your schoolwork to your strengths, needs, interests and goals. Join the waiting list.";
+const c = copy[lang];
 ---
-<SiteLayout title={title} description={description} home>
-  <main id="main-content" tabindex="-1">
-    <Fragment set:html={introduction(lang)} />
-    <LatestArticles />
-    <Fragment set:html={questions(lang)} />
+<SiteLayout
+  title={c.title}
+  description={c.film.lead}
+  ogImage={`${SITE_URL}/og/launch-${lang}.jpg`}
+  ogImageAlt={lang === "sv" ? "Uppgifter. På ditt sätt. Nuro bredvid månen ur filmen." : "Assignments. Your way. Nuro beside the Moon from the film."}
+  home
+>
+  <main id="main" tabindex="-1">
+    <Fragment set:html={home(lang)} />
   </main>
   <script>
-    import "@/atlas/client.js";
+    import "@/launch/client.js";
   </script>
 </SiteLayout>

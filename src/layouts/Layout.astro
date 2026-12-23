@@ -16,6 +16,8 @@ interface Props {
   author?: string;
   ogImage?: string;
   ogImageAlt?: string;
+  /** Keep the page out of search engines (the framed example lesson). */
+  hidden?: boolean;
 }
 
 const {
@@ -26,6 +28,7 @@ const {
   author,
   ogImage,
   ogImageAlt,
+  hidden = false,
 } = Astro.props;
 const TITLE = title;
 const DESCRIPTION = description;
@@ -191,6 +194,8 @@ const STRUCTURED_DATA = {
       set:html={JSON.stringify(STRUCTURED_DATA)}
     />
 
+    {hidden && <meta name="robots" content="noindex" />}
+    <slot name="head" />
   </head>
   <body id="top">
     <a class="skip" href="#main-content">{LANG === "sv" ? "Hoppa till huvudinnehållet" : "Skip to main content"}</a>

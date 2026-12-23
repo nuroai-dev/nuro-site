@@ -1,10 +1,10 @@
 ---
 import Layout from "./Layout.astro";
 import ContactDrawer from "@/components/contact/ContactDrawer";
-import WaitlistDialog from "@/components/brand/waitlist/WaitlistDialog";
 import EditorialPage from "@/components/site/EditorialPage.astro";
 import { getLang, localizePath, switchLangPath } from "@/i18n/ui";
-import { footer, header, invitation } from "@/atlas/page.mjs";
+import { closing, footer, header } from "@/launch/page.mjs";
+import "@/launch/site.css";
 
 interface Props {
   title: string;
@@ -21,14 +21,14 @@ const lang = getLang(Astro.url);
 const alternate = switchLangPath(Astro.url.pathname, lang === "en" ? "sv" : "en");
 const root = home ? "" : localizePath("/", lang);
 ---
-<Layout {...meta} ogImageAlt={meta.ogImageAlt ?? "Nuro. Learning support that adapts to how you learn."}>
+<Layout {...meta} ogImageAlt={meta.ogImageAlt ?? "Nuro. Assignments, your way."}>
+  <a class="skip" href={home ? "#main" : "#main-content"}>{lang === "sv" ? "Hoppa till innehållet" : "Skip to content"}</a>
   <Fragment set:html={header(lang, alternate, root)} />
   {home ? <slot /> : <EditorialPage><slot /></EditorialPage>}
   <div class="closing">
-    {home && <Fragment set:html={invitation(lang)} />}
+    {home && <Fragment set:html={closing(lang)} />}
     <Fragment set:html={footer(lang, alternate, root)} />
   </div>
   <noscript><p class="wrap"><a href="mailto:hello@nuroai.dev">{lang === "sv" ? "Kontakta oss" : "Contact us"} · hello@nuroai.dev</a></p></noscript>
-  <WaitlistDialog lang={lang} client:load />
   <ContactDrawer lang={lang} client:load />
 </Layout>

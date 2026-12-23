@@ -1,0 +1,508 @@
+/* The launch page: one headline, the film, and a way onto the waitlist. */
+.launch {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  text-align: center;
+  padding: calc(var(--nav) + clamp(28px, 5.6svh, 76px)) 0 clamp(56px, 6vw, 96px);
+}
+.launch:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: min(100%, 1080px);
+  background:
+    radial-gradient(ellipse 42% 34% at 0% 38%, #a7caff8c, transparent),
+    radial-gradient(ellipse 40% 38% at 100% 35%, #ffcbe996, transparent),
+    radial-gradient(ellipse 70% 44% at 50% 34%, #e0dbff94, transparent);
+  -webkit-mask-image: linear-gradient(#000 62%, transparent);
+  mask-image: linear-gradient(#000 62%, transparent);
+  pointer-events: none;
+}
+.launchIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: 22px;
+}
+.launchNuro {
+  width: clamp(54px, 4.8vw, 76px);
+  filter: drop-shadow(0 14px 18px #7463c43d);
+}
+.launch h1 {
+  font-size: clamp(50px, min(7vw, 11.4svh), 112px);
+  margin-top: clamp(12px, 1.4vw, 22px);
+}
+.launchIntro p {
+  max-width: 26em;
+  margin: clamp(18px, 1.7vw, 26px) 0 clamp(24px, 2.2vw, 34px);
+  font-size: clamp(18px, 1.45vw, 24px);
+  line-height: 1.4;
+  letter-spacing: -0.027em;
+  color: #54545e;
+  text-wrap: balance;
+}
+.watch {
+  gap: 12px;
+  font-size: 16px;
+  padding-right: 6px;
+}
+.watch > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #17171b0d;
+  transition:
+    background 0.25s,
+    transform 0.38s var(--ease);
+}
+.watch .icon {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  margin-left: 2px;
+}
+.watch:hover > span {
+  background: #4637a51c;
+  transform: scale(1.06);
+}
+.watch i,
+.filmLabel i {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* The film shares the page's container width (.wrap). */
+.film {
+  margin-top: clamp(38px, 5.4svh, 70px);
+}
+.filmFrame {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: clamp(14px, 2.1vw, 30px);
+  background: #08080b;
+  color: #fff;
+  box-shadow:
+    0 0 0 1px #16162314,
+    0 2px 6px #1b174012,
+    0 44px 110px -34px #4637a56b;
+  /* Clip the video to the rounded frame in Safari. */
+  transform: translateZ(0);
+}
+.filmFrame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ready .filmFrame video {
+  cursor: pointer;
+}
+.filmFrame:fullscreen {
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+.filmFrame:fullscreen video {
+  object-fit: contain;
+}
+.filmStart {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#08080b00 52%, #08080b8c);
+  border-radius: inherit;
+}
+.filmStart:focus-visible {
+  outline-offset: -8px;
+}
+.filmPlay {
+  display: grid;
+  place-items: center;
+  width: clamp(66px, 7.2vw, 108px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff2b;
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow:
+    inset 0 0 0 1px #ffffff66,
+    0 20px 54px #00000066;
+  transition:
+    transform 0.5s var(--ease),
+    background 0.3s;
+}
+.filmPlay .icon {
+  width: 32%;
+  height: 32%;
+  fill: currentColor;
+  stroke-width: 1.4;
+  margin-left: 5%;
+}
+.filmStart:hover .filmPlay {
+  transform: scale(1.07);
+  background: #ffffff47;
+}
+.filmStart:active .filmPlay {
+  transform: scale(0.97);
+}
+.filmLabel {
+  position: absolute;
+  left: clamp(16px, 2.5vw, 36px);
+  bottom: clamp(13px, 2.1vw, 30px);
+  display: flex;
+  gap: 10px;
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 480;
+}
+.filmLabel i {
+  color: #ffffffa6;
+}
+
+.filmBar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 46px clamp(8px, 1.5vw, 22px) clamp(6px, 1vw, 14px);
+  background: linear-gradient(#08080b00, #08080bc7);
+  transition: opacity 0.35s;
+}
+.filmFrame[data-quiet] .filmBar {
+  opacity: 0;
+}
+.filmFrame[data-quiet] {
+  cursor: none;
+}
+.filmBar button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background 0.25s;
+}
+.filmBar button:hover {
+  background: #ffffff26;
+}
+.filmBar :focus-visible,
+.filmEnd :focus-visible {
+  outline-color: #fff;
+  outline-offset: 2px;
+}
+.filmBar .icon {
+  width: 20px;
+  height: 20px;
+}
+.filmToggle .icon {
+  fill: currentColor;
+}
+.filmToggle .pause {
+  stroke-width: 3.2;
+}
+.filmToggle .play,
+.filmToggle[data-paused] .pause,
+.filmMute .muted,
+.filmMute[aria-pressed="false"] .sound {
+  display: none;
+}
+.filmToggle[data-paused] .play,
+.filmMute[aria-pressed="false"] .muted {
+  display: block;
+}
+.filmCc[aria-pressed="false"] {
+  opacity: 0.55;
+}
+.filmSeek {
+  --played: 0%;
+  flex: 1;
+  min-width: 40px;
+  height: 44px;
+  margin: 0 10px 0 6px;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.filmSeek::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #fff var(--played), #ffffff47 var(--played));
+}
+.filmSeek::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #fff var(--played), #ffffff47 var(--played));
+}
+.filmSeek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 6px #0008;
+}
+.filmSeek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+.filmTime {
+  flex: none;
+  min-width: 6.4em;
+  margin-right: 4px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: #ffffffd9;
+}
+.filmCue {
+  position: absolute;
+  inset: clamp(10px, 2vw, 30px) 8% auto;
+  margin: 0;
+  pointer-events: none;
+}
+.filmCue span {
+  display: inline-block;
+  padding: 0.32em 0.72em;
+  border-radius: 10px;
+  background: #08080bbf;
+  font-size: clamp(13px, 1.5vw, 22px);
+  line-height: 1.3;
+}
+
+.filmEnd {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4%;
+  background: #08080b;
+}
+.filmEnd .mini {
+  width: clamp(44px, 5vw, 72px);
+  height: auto;
+}
+.filmEnd h2 {
+  margin-top: 0.34em;
+  font-size: clamp(26px, 4.2vw, 68px);
+}
+.filmEnd p {
+  margin: 0.6em 0 1.5em;
+  font-size: clamp(14px, 1.4vw, 21px);
+  color: #c9c9d6;
+}
+.filmEndActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 22px;
+}
+.filmEnd .pill.join {
+  min-height: 50px;
+  padding: 12px 24px;
+  font-size: 16px;
+  background: #fff;
+  color: var(--ink);
+}
+.filmEnd .pill.join:hover {
+  background: #ebe9ff;
+}
+.filmEnd .plain {
+  color: #fff;
+}
+.filmEnd .plain:hover {
+  color: #cfc8ff;
+}
+.filmAgain .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.seen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px clamp(20px, 3.2vw, 52px);
+  margin: clamp(30px, 3.6vw, 54px) auto 0;
+  padding-inline: 22px;
+  font-size: 14px;
+  color: #7a7a84;
+}
+.seen a {
+  font: 500 clamp(17px, 1.5vw, 22px)/1.2 var(--face);
+  letter-spacing: -0.035em;
+  color: #5d5d67;
+  transition: color 0.25s;
+}
+.seen a:hover {
+  color: var(--ink);
+}
+
+.steps {
+  padding-top: clamp(64px, 7vw, 120px);
+}
+.stepGrid {
+  list-style: none;
+  padding: 0;
+  margin: clamp(40px, 4.6vw, 76px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(22px, 2.6vw, 44px);
+}
+.stepGrid small {
+  display: block;
+  margin-top: 22px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--blue);
+}
+.stepGrid h3 {
+  margin-top: 8px;
+  font-size: clamp(23px, 1.95vw, 32px);
+  line-height: 1.12;
+  letter-spacing: -0.036em;
+}
+.stepGrid p {
+  margin-top: 10px;
+  max-width: 30em;
+  font-size: clamp(16px, 1.16vw, 18px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .launchNuro {
+    animation: nuroFloat 5.2s ease-in-out infinite;
+  }
+  /* Entry: the live site's blur-in (0.5 s, 180 ms apart), one row after another.
+     It is plain CSS, so it starts with the first paint and never plays twice. */
+  .launchIntro > :is(h1, p),
+  .launchRow,
+  .launch > :is(.film, .seen) {
+    animation: introIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .launchIntro > h1 {
+    animation-delay: 240ms;
+  }
+  .launchIntro > p {
+    animation-delay: 420ms;
+  }
+  .launchRow {
+    animation-delay: 600ms;
+  }
+  /* The film arrives last and largest: it rises, grows and comes into focus. */
+  .launch > .film {
+    animation: filmIn 1.15s cubic-bezier(0.16, 0.84, 0.24, 1) 700ms backwards;
+    transform-origin: 50% 0;
+  }
+  .launch > .seen {
+    animation-delay: 1250ms;
+  }
+  .launchIntro > .launchNuro {
+    animation:
+      introNuro 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 60ms backwards,
+      nuroFloat 5.2s ease-in-out 0.56s infinite;
+  }
+  .stepGrid.entered li {
+    animation: glide 0.95s var(--ease) backwards;
+  }
+  .stepGrid.entered li:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .stepGrid.entered li:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .filmEnd:not([hidden]) {
+    animation: filmFade 0.7s var(--ease);
+  }
+}
+@keyframes nuroFloat {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes filmFade {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 940px) {
+  .stepGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .stepGrid p {
+    max-width: 34em;
+  }
+}
+@media (max-width: 640px) {
+  .launch {
+    padding-top: calc(var(--nav) + 22px);
+  }
+  .launch h1 {
+    font-size: clamp(34px, 10.6vw, 64px);
+  }
+  .filmTime,
+  .filmEnd .mini,
+  .filmEnd p {
+    display: none;
+  }
+  .filmEnd h2 {
+    margin: 0 0 0.6em;
+  }
+  .filmEnd .pill.join {
+    min-height: 44px;
+    padding: 9px 18px;
+    font-size: 14px;
+  }
+  .filmBar {
+    padding-top: 28px;
+  }
+  .filmSeek {
+    margin-inline: 2px 6px;
+  }
+  .filmLabel {
+    display: none;
+  }
+}
+
+@keyframes introIn {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(5px);
+  }
+}
+/* Nuro keeps its soft shadow, so it fades and rises without the blur. */
+@keyframes introNuro {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.94);
+  }
+}
+@keyframes filmIn {
+  from {
+    opacity: 0;
+    filter: blur(16px);
+    transform: translateY(56px) scale(0.92);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}

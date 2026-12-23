@@ -1,0 +1,34 @@
+---
+// The example lesson: the Atlas scroll lesson on a page of its own, made to sit inside
+// the frame on the front page. Everything but the lesson is taken out.
+import Layout from "@/layouts/Layout.astro";
+import { footer, header, introduction, invitation, questions } from "@/atlas/page.mjs";
+import { getLang, switchLangPath } from "@/i18n/ui";
+import "@/atlas/home.css";
+
+const lang = getLang(Astro.url);
+const alternate = switchLangPath(Astro.url.pathname, lang === "en" ? "sv" : "en");
+const title = lang === "sv" ? "Exempellektion | Nuro" : "Example lesson | Nuro";
+const description = lang === "sv" ? "En exempellektion om solsystemet, gjord av Nuro." : "An example lesson about the solar system, made by Nuro.";
+---
+<Layout title={title} description={description} hidden>
+  <style slot="head" is:inline>
+    html { background: #05050a; }
+    /* No site header in the frame, so the lesson takes the whole height. */
+    :root { --nav: 0px !important; }
+    body > header, body > .closing, main > :not(#overture), .skip, .nuro-edge-blur, #how a.past, .productLinks a[href="#features"] { display: none !important; }
+  </style>
+  <Fragment set:html={header(lang, alternate)} />
+  <main id="main-content" tabindex="-1">
+    <Fragment set:html={introduction(lang)} />
+    <Fragment set:html={questions(lang)} />
+  </main>
+  <!-- The lesson's script expects the whole Atlas page; the rest stays hidden in the frame. -->
+  <div class="closing">
+    <Fragment set:html={invitation(lang)} />
+    <Fragment set:html={footer(lang, alternate)} />
+  </div>
+  <script>
+    import "@/atlas/client.js";
+  </script>
+</Layout>

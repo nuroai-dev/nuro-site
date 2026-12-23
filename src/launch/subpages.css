@@ -1,0 +1,114 @@
+/* One type scale for every subpage, taken from the front page.
+   title: page h1 = the front page's section headline
+   big:   closing headline = the front page's story headline
+   mid:   section headline
+   sub:   card and entry headline = the front page's step headline
+   lead:  intro paragraph = the front page's prose
+   body 17 / label 20 / link and button 16 / meta 14 */
+main#main-content {
+  --t-title: clamp(50px, 5.1vw, 86px);
+  --t-big: clamp(40px, 4.2vw, 72px);
+  --t-mid: clamp(30px, 2.9vw, 42px);
+  --t-sub: clamp(22px, 1.95vw, 32px);
+  --t-lead: clamp(18px, 1.42vw, 25px);
+}
+main#main-content :is(.site-eyebrow, .about-eyebrow, .blog-eyebrow, .guide-eyebrow) {
+  font-size: 20px;
+  line-height: 1.45;
+}
+main#main-content :is(.site-intro, .about-introduction, .legal-body .legal-intro, .legal-intro, .blog-intro, .guide-intro, .about-story .about-story-lead) {
+  font-size: var(--t-lead);
+  line-height: 1.48;
+}
+main#main-content
+  :is(
+    .press-summary,
+    .site-connect p:not(.site-eyebrow),
+    .career-story p:not(.site-eyebrow),
+    .career-invite p:not(.site-eyebrow),
+    .career-role-body,
+    .about-story p:not(.about-eyebrow, .about-story-lead, .about-eyebrow + p),
+    .about-careers p:not(.about-eyebrow),
+    .about-invitation-copy,
+    .legal-body :is(p:not(.legal-intro, .legal-meta), li, a),
+    .blog-prose :is(p, li),
+    .blog-tldr,
+    .blog-hubNote,
+    .guide-def,
+    .contactForm p
+  ) {
+  font-size: 17px;
+  line-height: 1.65;
+}
+main#main-content
+  :is(
+    .site-button,
+    .about-button,
+    .site-text-link,
+    .about-text-link,
+    .career-people a,
+    .blog-readMore,
+    .guide-readMore,
+    .blog-backLink,
+    .blog-topicsLabel
+  ) {
+  font-size: 16px;
+}
+main#main-content
+  :is(
+    .press-outlet,
+    .press-meta time,
+    .blog-outlet,
+    .blog-date,
+    .blog-articleMeta,
+    .legal-meta,
+    .about-person-caption p,
+    .career-disciplines span,
+    .career-role-meta span,
+    .blog-tagChip
+  ) {
+  font-size: 14px;
+}
+@media (min-width: 761px) {
+  main#main-content h1 {
+    font-size: var(--t-title);
+    line-height: 1.01;
+  }
+  main#main-content .blog-article h1 {
+    font-size: var(--t-big);
+    line-height: 1.06;
+  }
+  main#main-content :is(.about-invitation h2, .about-belief, .about-container > p[class*="belief"]) {
+    font-size: var(--t-big);
+    line-height: 1.06;
+  }
+  main#main-content
+    :is(
+      .about-section-heading h2,
+      .about-story h2,
+      .about-careers h3,
+      .career-story h2,
+      .career-invite h2,
+      .career-role h2,
+      .press-feature h2,
+      .about-story .about-eyebrow + p:not(.about-story-lead),
+      .site-connect h2,
+      .blog-relatedHeading,
+      .guide-groupHead
+    ) {
+    font-size: var(--t-mid);
+    line-height: 1.14;
+  }
+  main#main-content :is(.press-row h2, .legal-body h2, .blog-title, .guide-term, .blog-prose h2) {
+    font-size: var(--t-sub);
+    line-height: 1.16;
+  }
+}
+@media (max-width: 760px) {
+  main#main-content .career-role h2 {
+    font-size: 30px;
+    line-height: 1.14;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+}

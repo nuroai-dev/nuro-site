@@ -1,0 +1,1176 @@
+@property --fill {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --edge {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #16162326;
+}
+/* Nuro's colours, drifting slowly through a headline. */
+:root {
+  /* Nuro's five holographic stops (sky, lavender, mauve, pink, peach), mirrored so the drift loops. */
+  --holo: linear-gradient(100deg, #a7c7ff, #c9b8ff 16%, #e8bfe6 29%, #ffc9e3 40%, #ffd9c2 50%, #ffc9e3 60%, #e8bfe6 71%, #c9b8ff 84%, #a7c7ff);
+}
+.launch h1 {
+  --way: linear-gradient(100deg, #93baff, #b9a4ff 18%, #e3b0e0 34%, #ffb5d8 50%, #e3b0e0 66%, #b9a4ff 82%, #93baff);
+}
+.launch h1 span {
+  color: #b9a4ff;
+  /* The brand stops without the peach, 4% darker, so the word holds against the pale page. */
+  background: var(--way) 0 0/300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Room for the descender of the y, which the clip would otherwise cut. */
+  padding-bottom: 0.14em;
+}
+@keyframes holoDrift {
+  to {
+    background-position: 150% 0;
+  }
+}
+
+/* Signup, on the page. */
+.joinBox {
+  width: min(100%, 520px);
+  margin-inline: auto;
+  text-align: center;
+}
+.joinForm {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 66px;
+  padding: 4px 4px 4px 20px;
+  border: 2px solid transparent;
+  border-radius: 40px;
+  /* White inside; the border is a second layer, grey at rest and in Nuro's colours in use. */
+  background:
+    linear-gradient(var(--fill), var(--fill)) padding-box,
+    linear-gradient(var(--edge), var(--edge)) border-box;
+  box-shadow: 0 14px 40px -18px #4637a560;
+  transition:
+    box-shadow 0.3s,
+    --fill 0.2s,
+    --edge 0.2s;
+}
+.joinForm:focus-within {
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    var(--holo) 0 0/300% 100% border-box;
+  box-shadow: 0 18px 46px -18px #6c55e08a;
+}
+.joinForm input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  outline: none;
+}
+.joinForm input::placeholder {
+  color: #8d8d97;
+}
+.joinForm .pill {
+  flex: none;
+  min-height: 54px;
+  gap: 14px;
+  padding: 10px 22px;
+}
+.joinForm .pill .icon {
+  width: 17px;
+}
+.joinNote,
+.joinError {
+  margin: 14px auto 0 !important;
+  max-width: 34em !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  color: #6d6d77 !important;
+}
+.joinError {
+  color: #933d23 !important;
+}
+.joinBox:has(.joinError:not([hidden])) .joinNote {
+  display: none;
+}
+/* The steps. Motion follows the live Nuro site: blur out, blur in, one thing after another. */
+.joinStage {
+  will-change: opacity, filter, transform;
+}
+.joinLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  white-space: nowrap;
+  transition: opacity 0.14s;
+}
+.joinForm input {
+  transition: opacity 0.18s;
+}
+.joinForm .pill {
+  position: relative;
+  justify-content: center;
+  overflow: hidden;
+}
+.joinForm[data-invalid] {
+  --edge: #b3543a;
+}
+/* Sending: the field lets go, the button is all that is left. */
+.joinForm[data-sending],
+.joinForm[data-sending]:focus-within {
+  --fill: #fff0;
+  --edge: #fff0;
+  background:
+    linear-gradient(var(--fill), var(--fill)) padding-box,
+    linear-gradient(var(--edge), var(--edge)) border-box;
+  box-shadow: 0 14px 40px -18px #4637a500;
+  animation: none;
+}
+.joinForm[data-sending] input,
+.joinForm[data-sending] .joinLabel {
+  opacity: 0;
+}
+.joinBox:has([data-sending]) .joinNote {
+  opacity: 0;
+}
+.joinNote {
+  transition: opacity 0.2s;
+}
+.joinMark {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+}
+.joinMark i {
+  grid-area: 1 / 1;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  scale: 0;
+}
+[data-sending] .joinMark {
+  display: grid;
+}
+[data-sending] .joinMark i {
+  animation: markBud 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) 0.44s both;
+}
+.joinMark i:nth-child(1) {
+  --x: -11px;
+  --lag: 0.14s;
+}
+.joinMark i:nth-child(2) {
+  --x: 0px;
+  --lag: 0s;
+}
+.joinMark i:nth-child(3) {
+  --x: 11px;
+  --lag: 0.14s;
+}
+@keyframes markBud {
+  0% {
+    scale: 0;
+    translate: 0 0;
+  }
+  28% {
+    scale: 1.25;
+    translate: 0 0;
+  }
+  62% {
+    scale: 1;
+    translate: var(--x) -2px;
+  }
+  80% {
+    translate: var(--x) 1.5px;
+  }
+  100% {
+    scale: 1;
+    translate: var(--x) 0;
+  }
+}
+.joinMark i:nth-child(odd) {
+  animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.joinAsk {
+  margin: 0 !important;
+  max-width: none !important;
+  font: 500 clamp(21px, 1.9vw, 27px) / 1.25 var(--face) !important;
+  letter-spacing: -0.03em;
+  color: var(--ink) !important;
+  text-wrap: balance;
+  outline: none;
+}
+.joinWord {
+  display: inline-block;
+  white-space: nowrap;
+}
+.joinWord i {
+  display: inline-block;
+  font-style: normal;
+}
+.joinMeta,
+.joinSub {
+  margin: 8px auto 0 !important;
+  max-width: 30em !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: var(--muted) !important;
+  text-wrap: balance;
+}
+.joinChips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 18px;
+}
+.joinChip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 11px 20px;
+  border: 2px solid transparent;
+  border-radius: 40px;
+  --fill: #fff;
+  background:
+    linear-gradient(var(--fill), var(--fill)) padding-box,
+    linear-gradient(#16162320, #16162320) border-box;
+  box-shadow: 0 8px 22px -16px #4637a570;
+  font-size: 15.5px;
+  font-weight: 480;
+  line-height: 1.3;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1),
+    box-shadow 0.28s var(--ease),
+    --fill 0.24s;
+}
+.joinChip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.joinCheck {
+  display: grid;
+  place-items: center;
+  width: 0;
+  height: 16px;
+  margin-right: 0;
+  overflow: hidden;
+  color: #6c55e0;
+  transition:
+    width 0.32s cubic-bezier(0.34, 1.4, 0.64, 1),
+    margin-right 0.32s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.joinCheck svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.joinCheck path,
+.joinTick path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.34s var(--ease) 0.08s;
+}
+.joinChip:has(:checked) {
+  --fill: #f5f1ff;
+  background:
+    linear-gradient(var(--fill), var(--fill)) padding-box,
+    var(--holo) 0 0/300% 100% border-box;
+  box-shadow: 0 12px 28px -16px #6c55e0b0;
+}
+.joinChip:has(:checked) .joinCheck {
+  width: 16px;
+  margin-right: 8px;
+}
+.joinChip:has(:checked) .joinCheck path {
+  stroke-dashoffset: 0;
+}
+.joinChip:has(:focus-visible) {
+  outline: 2px solid #6c55e0;
+  outline-offset: 3px;
+}
+.joinChip:active {
+  transform: scale(0.96);
+  transition-duration: 0.12s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .joinChip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -16px #6c55e0a0;
+  }
+  .joinChip:hover:active {
+    transform: translateY(0) scale(0.96);
+  }
+}
+.joinNext {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 132px;
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 10px 22px;
+  border-radius: 40px;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 500;
+  transition:
+    background-color 0.28s var(--ease),
+    color 0.28s var(--ease),
+    box-shadow 0.28s var(--ease),
+    transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1),
+    gap 0.32s var(--ease);
+}
+.joinNext .icon {
+  width: 17px;
+  height: 17px;
+  transition:
+    width 0.32s cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 0.2s,
+    transform 0.4s var(--ease);
+}
+/* Nothing picked yet: a quiet outlined Skip, so it does not read as the main action. */
+.joinNext[data-quiet] {
+  gap: 0;
+  background: #fff0;
+  box-shadow: inset 0 0 0 1px #16162330;
+  color: var(--muted);
+}
+.joinNext[data-quiet] .icon {
+  width: 0;
+  opacity: 0;
+}
+.joinNext:hover {
+  transform: translateY(-2px);
+}
+.joinNext:not([data-quiet]):hover .icon {
+  transform: translateX(3px);
+}
+.joinNext:active {
+  transform: scale(0.97);
+}
+.joinReceipt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 20px auto 0;
+  padding: 14px 22px 14px 14px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #1616231a,
+    0 16px 40px -22px #4637a580;
+  text-align: left;
+}
+.joinTick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--holo) 0 0/200% 100%;
+  color: var(--ink);
+}
+.joinTick svg {
+  width: 20px;
+  height: 20px;
+}
+.joinDone:not([hidden]) .joinTick path {
+  stroke-dashoffset: 0;
+  transition-delay: 0.75s;
+  transition-duration: 0.5s;
+}
+.joinReceipt p {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  color: var(--muted) !important;
+}
+.joinReceipt strong {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.joinRestart {
+  margin: 14px auto 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.joinRestart .icon {
+  width: 15px;
+  height: 15px;
+}
+.launchRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px 22px;
+  width: 100%;
+}
+.launchRow .joinBox {
+  flex: 0 1 520px;
+  margin: 0;
+}
+.launchRow .watch {
+  flex: none;
+  min-height: 66px;
+  transition: opacity 0.22s;
+}
+.launchRow:has([data-moving]) .watch {
+  opacity: 0;
+}
+/* After the email the answer takes the middle of the page and the film button waits under it. */
+.launchRow:has(.joinBox:not([data-step="email"])) {
+  flex-direction: column;
+  align-items: center;
+}
+.launchRow:has(.joinBox:not([data-step="email"])) .joinBox {
+  flex: none;
+  width: min(100%, 680px);
+}
+.launchRow:has(.joinBox:not([data-step="email"])) .watch {
+  min-height: 44px;
+  margin-top: 6px;
+}
+.launchRow .joinNote {
+  max-width: none !important;
+}
+.end .joinBox {
+  margin-top: 6px;
+}
+
+/* The section links sit behind the menu button at every width, not only on phones. */
+@media (min-width: 941px) {
+  .ready #navigation {
+    display: none;
+  }
+  .ready [data-menu] #navigation {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    top: calc(var(--nav) - 6px);
+    right: var(--bar-edge);
+    left: auto;
+    height: auto;
+    min-width: 236px;
+    padding: 10px;
+    transform: none;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px #16162314,
+      0 30px 70px -28px #29224370;
+    font-size: 17px;
+  }
+  .ready [data-menu] #navigation > a {
+    justify-content: flex-start;
+    min-height: 48px;
+    padding-inline: 16px;
+    color: var(--ink);
+  }
+  .ready [data-menu] #navigation > a {
+    position: relative;
+    border-radius: 16px;
+    transition:
+      background-color 0.2s var(--ease),
+      padding 0.34s cubic-bezier(0.34, 1.4, 0.5, 1);
+  }
+  .ready [data-menu] #navigation > a:is(:hover, :focus-visible, :active) {
+    padding-left: 20px;
+    background-color: #f0edfb;
+  }
+  .ready [data-menu] #navigation > a:active {
+    background-color: #e6e1f8;
+  }
+  .ready #navigation .language {
+    display: none;
+  }
+  .menu.circle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    transition: background-color 0.25s;
+  }
+  .menu.circle:hover {
+    background: var(--menu-hover, #17171b14);
+  }
+  .menu.circle:before,
+  .menu.circle:after {
+    content: "";
+    position: absolute;
+    width: 19px;
+    height: 1.55px;
+    border-radius: 1px;
+    background: currentColor;
+    transform: translateY(-3.5px);
+    transition: transform 0.35s var(--ease);
+  }
+  .menu.circle:after {
+    transform: translateY(3.5px);
+  }
+  [data-menu] .menu:before {
+    transform: rotate(45deg);
+  }
+  [data-menu] .menu:after {
+    transform: rotate(-45deg);
+  }
+  @media (scripting: enabled) {
+    html:not(.ready) #navigation {
+      display: none;
+    }
+    html:not(.ready) header .tools .js {
+      display: flex !important;
+    }
+  }
+}
+@media (min-width: 941px) and (prefers-reduced-motion: no-preference) {
+  .ready [data-menu] #navigation {
+    animation: menuIn 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    transform-origin: 100% 0;
+  }
+  .ready [data-menu] #navigation > a {
+    animation: stepIn 0.36s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .ready [data-menu] #navigation > a:nth-child(2) {
+    animation-delay: 45ms;
+  }
+  .ready [data-menu] #navigation > a:nth-child(3) {
+    animation-delay: 90ms;
+  }
+  .ready [data-menu] #navigation > a:nth-child(4) {
+    animation-delay: 135ms;
+  }
+}
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+/* Many ways to learn: the Atlas NuroBlocks reel as a dark band between two light sections. */
+.blocksBand {
+  --gap: clamp(14px, 1.24vw, 24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(100svh, 1040px);
+  margin-top: clamp(40px, 6vw, 90px);
+  background: #d0ddf2;
+  color: var(--ink);
+}
+/* On the light band the sky is only a soft glow, and the controls are ink on glass. */
+.blocksBand .reelSky {
+  background: none;
+  mask-image: none;
+}
+.blocksBand .reelSky::before {
+  background:
+    radial-gradient(ellipse 29% 56% at 21% 49%, #ffffff66, transparent),
+    radial-gradient(ellipse 22% 96% at 70% 59%, #e6dcfb70, transparent),
+    radial-gradient(ellipse 60% 19% at 40% 69%, #ffffff4d, transparent);
+}
+.blocksBand .reelIntro p {
+  color: #4b5570;
+}
+.blocksBand .reelControls button {
+  color: var(--ink);
+  background: #ffffff8c;
+}
+.blocksBand .reelControls button:is(:hover, :focus-visible) {
+  background: #fff;
+}
+.blocksBand .reelCount {
+  color: #5a6480;
+}
+.blocksBand .reelCount b {
+  color: var(--ink);
+}
+.blocksBand .reelClock {
+  stroke: var(--ink);
+}
+.blocksBand .blockSlide::before,
+.blocksBand .blockSlide {
+  --lift: #2c3c6640;
+}
+.blocksBand .blockSlide {
+  cursor: grab;
+}
+/* How it works: an example lesson that opens inside its own box. */
+.lessonBox {
+  --wide: min(100vw - 24px, 1760px);
+  position: relative;
+  width: 100%;
+  height: clamp(440px, 42vw, 620px);
+  margin-top: clamp(34px, 4vw, 60px);
+  border-radius: clamp(24px, 2.6vw, 40px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #05050a;
+  color: #fff;
+  box-shadow: 0 34px 90px -44px #1b1d4a;
+  transition:
+    width 0.8s var(--ease),
+    height 0.8s var(--ease),
+    margin-left 0.8s var(--ease),
+    border-radius 0.8s var(--ease);
+}
+.lessonBox:not([data-state="closed"]) {
+  width: var(--wide);
+  height: min(88svh, 920px);
+  margin-left: calc((100% - var(--wide)) / 2);
+  border-radius: clamp(18px, 1.8vw, 28px);
+}
+.lessonPoster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px 12%;
+  text-align: center;
+  background:
+    radial-gradient(1px 1px at 12% 22%, #fff9, transparent),
+    radial-gradient(1px 1px at 27% 71%, #fff7, transparent),
+    radial-gradient(1.5px 1.5px at 44% 12%, #fff8, transparent),
+    radial-gradient(1px 1px at 63% 83%, #fff7, transparent),
+    radial-gradient(1.5px 1.5px at 78% 28%, #fff9, transparent),
+    radial-gradient(1px 1px at 91% 62%, #fff7, transparent),
+    radial-gradient(1px 1px at 6% 86%, #fff6, transparent),
+    radial-gradient(1px 1px at 85% 9%, #fff6, transparent),
+    radial-gradient(ellipse 60% 70% at 50% 108%, #23266a, transparent),
+    #05050a;
+  transition:
+    opacity 0.5s var(--ease),
+    filter 0.5s var(--ease),
+    visibility 0s 0.5s;
+}
+[data-state="open"] .lessonPoster {
+  opacity: 0;
+  filter: blur(10px);
+  visibility: hidden;
+  pointer-events: none;
+}
+/* The planets wait along the bottom edge, the Sun half out of frame. */
+.lessonSky {
+  position: absolute;
+  inset: auto 0 0;
+  height: 46%;
+  pointer-events: none;
+}
+.lessonPoster > :not(.lessonSky) {
+  position: relative;
+}
+/* While the lesson is open the site header and its blur step out of the way. */
+body > header,
+.nuro-edge-blur {
+  transition:
+    opacity 0.4s var(--ease),
+    translate 0.5s var(--ease);
+}
+[data-lesson] body > header,
+[data-lesson] .nuro-edge-blur {
+  opacity: 0;
+  translate: 0 -100%;
+  pointer-events: none;
+}
+.lessonSky img {
+  position: absolute;
+  bottom: var(--y);
+  left: var(--x);
+  width: var(--s);
+  height: auto;
+  translate: -50% 50%;
+  transition: transform 1.1s var(--ease);
+}
+.lessonSky img:nth-child(1) {
+  --x: 4%;
+  --y: 34%;
+  --s: clamp(230px, 30vw, 470px);
+}
+.lessonSky img:nth-child(2) {
+  --x: 27%;
+  --y: 40%;
+  --s: clamp(34px, 3.6vw, 56px);
+}
+.lessonSky img:nth-child(3) {
+  --x: 39%;
+  --y: 30%;
+  --s: clamp(54px, 5.6vw, 88px);
+}
+.lessonSky img:nth-child(4) {
+  --x: 53%;
+  --y: 22%;
+  --s: clamp(62px, 6.6vw, 104px);
+}
+.lessonSky img:nth-child(5) {
+  --x: 61.5%;
+  --y: 46%;
+  --s: clamp(20px, 2vw, 32px);
+}
+.lessonSky img:nth-child(6) {
+  --x: 75%;
+  --y: 34%;
+  --s: clamp(44px, 4.6vw, 72px);
+}
+.lessonPoster:has(.lessonOpen:hover) .lessonSky img {
+  transform: translateY(-8px) scale(1.04);
+}
+.lessonPoster:has(.lessonOpen:hover) .lessonSky img:nth-child(even) {
+  transform: translateY(6px) scale(1.04);
+}
+.lessonNuro {
+  width: clamp(52px, 5.4vw, 80px);
+  height: auto;
+  margin-bottom: clamp(12px, 1.4vw, 20px);
+  filter: drop-shadow(0 0 26px #8f9bff66);
+}
+.lessonLabel {
+  margin: 0 !important;
+  font-size: 14px !important;
+  color: #c9c8de !important;
+}
+.lessonLabel i {
+  margin-inline: 0.7em;
+  font-style: normal;
+  opacity: 0.5;
+}
+.lessonPoster h3 {
+  margin: 8px 0 clamp(20px, 2.4vw, 32px);
+  font: 500 clamp(34px, 5vw, 76px) / 1 var(--face);
+  letter-spacing: -0.045em;
+  color: #fff;
+}
+.lessonOpen {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 6px 26px 6px 8px;
+  border: 2px solid transparent;
+  border-radius: 40px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    var(--holo) 0 0/300% 100% border-box;
+  box-shadow: 0 18px 50px -18px #a7c7ffb0;
+  color: #16161c;
+  font-size: clamp(16px, 1.25vw, 18px);
+  font-weight: 500;
+  transition:
+    transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1),
+    box-shadow 0.3s var(--ease);
+}
+.lessonOpen span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #16161c;
+  color: #fff;
+}
+.lessonOpen .icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.lessonOpen:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 60px -18px #c9b8ffd0;
+}
+.lessonOpen:active {
+  transform: scale(0.97);
+}
+.lessonOpen:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+[data-state="opening"] .lessonOpen {
+  pointer-events: none;
+  opacity: 0.6;
+}
+.lessonView {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.lessonView iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #05050a;
+}
+.lessonClose {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #16161cb8;
+  box-shadow: inset 0 0 0 1px #fff3;
+  backdrop-filter: blur(14px);
+  color: #fff;
+  opacity: 0;
+  transition:
+    opacity 0.4s var(--ease) 0.3s,
+    transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1),
+    background-color 0.25s;
+}
+[data-state="open"] .lessonClose {
+  opacity: 1;
+}
+[data-state="open"] .lessonView {
+  z-index: 1;
+}
+.lessonClose:hover {
+  transform: scale(1.08);
+  background: #fff;
+  color: #16161c;
+}
+.lessonClose:active {
+  transform: scale(0.95);
+}
+.lessonClose .icon {
+  width: 18px;
+  height: 18px;
+}
+.lessonHint {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 9px 16px 9px 12px;
+  border-radius: 30px;
+  background: #16161cb8;
+  box-shadow: inset 0 0 0 1px #fff3;
+  backdrop-filter: blur(14px);
+  font-size: 13.5px !important;
+  color: #fff !important;
+  white-space: nowrap;
+  translate: -50% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.lessonHint .icon {
+  width: 15px;
+  height: 15px;
+}
+[data-state="open"] .lessonHint {
+  animation: hintPass 4.6s var(--ease) 0.6s both;
+}
+@keyframes hintPass {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(6px);
+  }
+  14%,
+  78% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.stepGrid li {
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+.stepGrid small {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .launch h1 span {
+    animation: holoDrift 9s linear infinite;
+  }
+  .joinForm:focus-within,
+  .lessonOpen {
+    animation: holoRing 9s linear infinite;
+  }
+  .joinChip:has(:checked) {
+    animation: holoRing 9s linear infinite;
+  }
+  .joinWord i {
+    animation: letterIn 0.44s cubic-bezier(0.2, 0.7, 0.2, 1) var(--at, 0ms) backwards;
+  }
+  .arrive :is(.joinMeta, .joinChip, .joinNext, .joinSub, .joinReceipt, .joinRestart) {
+    animation: stepIn 0.44s cubic-bezier(0.2, 0.7, 0.2, 1) var(--at, 0ms) backwards;
+  }
+  .arrive .joinTick {
+    animation: tickPop 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) 0.55s backwards;
+  }
+  .lessonBox.entered .lessonPoster > :not(.lessonSky) {
+    animation: stepIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .lessonBox.entered .lessonPoster > h3 {
+    animation-delay: 0.08s;
+  }
+  .lessonBox.entered .lessonOpen {
+    animation:
+      stepIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.16s backwards,
+      holoRing 9s linear infinite;
+  }
+  .lessonBox.entered .lessonSky img {
+    animation: skyIn 1.3s var(--ease) backwards;
+  }
+}
+@keyframes skyIn {
+  from {
+    opacity: 0;
+    translate: -50% 70%;
+  }
+}
+@keyframes letterIn {
+  0% {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(5px);
+  }
+  55% {
+    opacity: 0.8;
+  }
+}
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(8px);
+  }
+}
+@keyframes tickPop {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+@keyframes holoRing {
+  to {
+    background-position:
+      0 0,
+      150% 0;
+  }
+}
+@keyframes askHint {
+  0% {
+    box-shadow:
+      0 10px 26px -14px #4637a585,
+      0 0 0 0 #8466f580;
+  }
+  70%,
+  100% {
+    box-shadow:
+      0 10px 26px -14px #4637a585,
+      0 0 0 12px #8466f500;
+  }
+}
+@media (max-width: 640px) {
+  .joinForm {
+    min-height: 60px;
+    padding-left: 16px;
+  }
+  .launchRow {
+    flex-direction: column;
+    align-items: center;
+  }
+  .launchRow .joinBox {
+    flex: none;
+    width: 100%;
+  }
+  .launchRow .watch {
+    min-height: 44px;
+  }
+  .joinForm input {
+    font-size: 16px;
+    padding-inline: 6px 2px;
+  }
+  .joinForm .pill {
+    min-height: 48px;
+    padding-inline: 16px;
+    font-size: 15px;
+  }
+  .joinForm .pill .icon {
+    display: none;
+  }
+  .lessonBox {
+    --wide: calc(100vw - 12px);
+    height: 480px;
+  }
+  .lessonBox:not([data-state="closed"]) {
+    height: 82svh;
+  }
+  .lessonSky img:nth-child(1) {
+    --x: -4%;
+  }
+  .lessonHint {
+    top: auto;
+    bottom: 58px;
+  }
+}
+
+/* Footer menu: the live site's four columns. */
+@media (min-width: 961px) {
+  .footNav {
+    grid-template-columns: 1.2fr repeat(4, 1fr);
+  }
+}
+.footNav strong {
+  margin-bottom: 14px;
+  color: #6f707a;
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.footNav nav a {
+  color: #6f707a;
+  transition: color 0.2s;
+}
+.footNav nav a:is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+.footNav nav a .icon {
+  transition: transform 0.34s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.footNav nav a:is(:hover, :focus-visible) .icon {
+  transform: translateX(3px);
+}
+
+/* The 3D worlds card plays a real scene behind its label. */
+[data-block="world"] .blockPicture {
+  position: relative;
+}
+.worldLoop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+[data-block="world"] .blockPicture > svg {
+  position: relative;
+}
+
+/* Press line: the papers' own marks, quiet until pointed at. */
+.seen {
+  align-items: center;
+}
+.seen a {
+  display: inline-flex;
+  align-items: center;
+}
+.seen img {
+  display: block;
+  width: auto;
+  height: var(--tall);
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition:
+    filter 0.3s,
+    opacity 0.3s;
+}
+.seen a:is(:hover, :focus-visible) img {
+  filter: none;
+  opacity: 1;
+}
+.seenWord {
+  gap: 0.28em;
+  font-family: Inter, var(--face);
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7c7c86;
+}
+.seenWord b {
+  font-size: 1.32em;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 660px) {
+  .seen img {
+    height: calc(var(--tall) * 0.82);
+  }
+}
+/* Section labels and text links at one size; links get a pill on hover. */
+.label,
+.rolecopy small {
+  font-size: 20px;
+}
+.rolecopy small {
+  display: block;
+}
+.storyLink {
+  font-size: 20px;
+  min-height: 52px;
+  padding-inline: 22px;
+  margin-inline: -22px;
+  border-radius: 100px;
+  transition:
+    background-color 0.24s var(--ease),
+    color 0.2s;
+}
+.storyLink:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background-color: #f0edfb;
+}
+.storyLink:active {
+  background-color: #e6e1f8;
+}
+.storyLink .icon {
+  transition: transform 0.34s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.storyLink:is(:hover, :focus-visible) .icon {
+  transform: translateX(4px);
+}
+@media (min-width: 941px) {
+  .ready [data-menu] #navigation > a {
+    display: flex;
+    align-items: center;
+    border-radius: 100px;
+    line-height: 1;
+  }
+}
+@media (min-width: 601px) {
+  .footNav nav a {
+    font-size: 18px;
+  }
+}
