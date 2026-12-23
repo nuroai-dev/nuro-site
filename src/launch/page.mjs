@@ -141,7 +141,9 @@ function film(c) {
   return `<div class="film wrap" id="film">
    <div class="filmFrame" data-state="idle">
     <video playsinline controls preload="metadata" poster="/film/poster.webp" aria-label="${f.about}">
+     <source src="/film/exhale-720-av1.mp4" type='video/mp4; codecs="av01.0.05M.10, mp4a.40.2"' media="(max-width: 800px)">
      <source src="/film/exhale-720.mp4" type="video/mp4" media="(max-width: 800px)">
+     <source src="/film/exhale-1080-av1.mp4" type='video/mp4; codecs="av01.0.08M.10, mp4a.40.2"'>
      <source src="/film/exhale-1080.mp4" type="video/mp4">
      <track kind="subtitles" src="/film/exhale.sv.vtt" srclang="sv" label="Svenska"${sv ? " default" : ""}>
     </video>
