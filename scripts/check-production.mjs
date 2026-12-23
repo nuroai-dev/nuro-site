@@ -33,6 +33,10 @@ try{
  const mail=JSON.parse((await readFile(env.MAIL_CAPTURE,'utf8')).trim());assert.deepEqual(mail.to,['inbox@example.com']);assert.equal(mail.reply_to,contact.email);assert(mail.text.includes(contact.message));
  assert.equal((await send('/api/contact',{...contact,message:'force-mail-failure'})).status,500);assert.equal((await readFile(join(dir,'contact.jsonl'),'utf8')).trim().split('\n').length,2);
  const exported=await fetch(base+'/api/waitlist-export',{headers:{Authorization:'Bearer '+env.WAITLIST_EXPORT_TOKEN}});assert.equal(exported.status,200);assert((await exported.text()).includes(email));
+ if (process.argv.includes('--atlas')) {
+   const { checkAtlas } = await import('./check-atlas.mjs');
+   await checkAtlas(base);
+ }
  await stop();
  const rejected=spawn(process.execPath,['scripts/start.mjs'],{cwd,env:{...env,RESEND_API_KEY:''},stdio:'pipe'});const code=await new Promise(r=>rejected.once('exit',r));assert.equal(code,1);
  console.log('Built server passes: restart persistence, protected edits/exports, Resend request format, mail-failure recovery, missing-production-config guard. No external emails sent.');

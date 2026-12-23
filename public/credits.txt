@@ -1,0 +1,51 @@
+Nuro • Solar system lesson
+
+Moon
+NASA’s Scientific Visualization Studio, CGI Moon Kit, Ernie Wright
+https://svs.gsfc.nasa.gov/4720/
+LROC colour data by NASA/GSFC/Arizona State University
+LOLA elevation data by NASA/GSFC/MIT
+Nuro resized and compressed these maps and added lighting and shadow tint.
+
+Sun
+Images courtesy of NASA/SDO and the AIA science team
+https://sdo.gsfc.nasa.gov/assets/img/browse/2024/05/
+The lesson combines 171 Å observations from 1, 10 and 19 May 2024.
+Nuro resized and encoded the images as WebP and added false colour,
+simulated motion, gas and magnetic loops.
+
+Planets
+Planet surfaces, clouds, Earth at night and Saturn’s rings by Solar System Scope
+https://www.solarsystemscope.com/textures/
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Nuro converted the maps to WebP and added lighting, colour and animation.
+Relative sizes, distances, tilt, positions and timing are illustrative.
+
+Fonts
+DM Sans and Plus Jakarta Sans
+/fonts/pairings/dm-sans-OFL.txt
+/fonts/pairings/plus-jakarta-sans-OFL.txt
+
+Three.js
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

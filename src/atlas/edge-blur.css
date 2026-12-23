@@ -1,0 +1,39 @@
+.nuro-edge-blur-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.nuro-edge-blur {
+  position: fixed;
+  inset: 0 0 auto;
+  --edge-blur-height: 96px;
+  height: calc(var(--edge-blur-height) + env(safe-area-inset-top));
+  z-index: 9;
+  pointer-events: none;
+}
+
+.nuro-edge-blur > span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--edge-blur-radius));
+  backdrop-filter: blur(var(--edge-blur-radius));
+  -webkit-mask-image: var(--edge-blur-band);
+  mask-image: var(--edge-blur-band);
+  transition: opacity 180ms ease-out;
+}
+
+.nuro-edge-blur[data-active="true"] > span {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .nuro-edge-blur {
+    --edge-blur-height: 72px;
+  }
+}

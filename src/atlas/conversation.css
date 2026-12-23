@@ -1,0 +1,87 @@
+.call {
+  transform-origin: 0 0;
+  width: 1300px;
+  height: 780px;
+  color: #fff;
+  pointer-events: none;
+  background: radial-gradient(ellipse 52% 64% at 50% 42%, #9a95fa2e, transparent);
+}
+.callBar,
+.callTools,
+.callState {
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+.callBar {
+  top: 42px;
+  left: 52px;
+  right: 52px;
+  justify-content: space-between;
+  font-size: 27px;
+  color: #e3e1f4;
+}
+.callBar img {
+  filter: brightness(0) invert(1);
+}
+.callState {
+  inset: auto 0 23%;
+  margin: auto;
+  justify-content: center;
+  gap: 14px;
+  font-size: 29px;
+  font-weight: 450;
+}
+.callState span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.callState span::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: #b8c2ff;
+  border-radius: 50%;
+}
+.call[data-student] .callState span::before {
+  background: #ff959c;
+  box-shadow: 0 0 0 6px #ff80801a;
+}
+.call:not([data-student]) .callState .student,
+.call[data-student] .callState .companion {
+  display: none;
+}
+.callTools {
+  left: 50%;
+  bottom: 7.8%;
+  transform: translateX(-50%);
+  gap: 26px;
+  padding: 14px 18px 14px 28px;
+  border-radius: 48px;
+  background: #b8bcff14;
+  border: 1.75px solid #d5d9ff44;
+  box-shadow: 0 8px 48px #0e072330;
+}
+.callTools .icon {
+  width: 35px;
+  height: 35px;
+}
+.callTools span {
+  font-size: 23px;
+  border-radius: 32px;
+  padding: 7px 21px;
+  background: #eae8ff;
+  color: #282432;
+}
+.callTools .micOff {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  padding: 14px;
+  background: #fff1;
+}
+.callTools canvas {
+  width: 238px;
+  height: 49px;
+}

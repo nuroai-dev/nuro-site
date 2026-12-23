@@ -84,6 +84,12 @@ export default function ContactDrawer({ lang = "en" }: { lang?: "en" | "sv" }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
 
+  useEffect(() => {
+    if (!open) return;
+    document.dispatchEvent(new Event("nuro:open"));
+    return () => { document.dispatchEvent(new Event("nuro:close")); };
+  }, [open]);
+
   // Open on any [data-contact-trigger] click, anywhere on the page.
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -159,7 +165,7 @@ export default function ContactDrawer({ lang = "en" }: { lang?: "en" | "sv" }) {
     <Drawer.Root
       open={open}
       onOpenChange={setOpen}
-      shouldScaleBackground={!reducedMotion}
+      shouldScaleBackground={false}
       setBackgroundColorOnScale={false}
       repositionInputs
     >

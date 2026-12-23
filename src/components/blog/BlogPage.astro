@@ -8,11 +8,10 @@
  * `blog` collection, /sv/blog lists the Swedish `blogSv` collection (same slugs,
  * translated bodies). The cards link to the matching locale's post URL.
  */
-import { getCollection } from "astro:content";
+import { publishedPosts } from "@/lib/published-posts";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import Reveal from "@/components/motion/Reveal.astro";
 import BlogCard from "@/components/blog/BlogCard.astro";
-import styles from "@/components/blog/blog.module.css";
 import { getLang } from "@/i18n/ui";
 import { buildTagIndex } from "@/lib/blog-tags";
 
@@ -56,9 +55,7 @@ const t = {
 
 export const prerender = true;
 
-const posts = (
-  await getCollection(lang === "sv" ? "blogSv" : "blog", ({ data }) => !data.draft)
-).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const posts = await publishedPosts(lang);
 
 const SITE_URL = "https://nuroai.dev";
 const blogBase = lang === "sv" ? "/sv/blog" : "/blog";
@@ -87,16 +84,16 @@ const blogSchema = {
 
 <SiteLayout title={t.title} description={t.description} ogImage={ogImage} ogImageAlt={t.heading}>
   <main id="main-content" tabindex="-1">
-    <section class={styles.section}>
-      <div class={styles.container}>
-        <Reveal as="span" eager class={styles.eyebrow}>{t.eyebrow}</Reveal>
-        <Reveal as="h1" eager delay={0.06} class={styles.heading}>
+    <section class="blog-section">
+      <div class="blog-container">
+        <Reveal as="span" eager class="blog-eyebrow">{t.eyebrow}</Reveal>
+        <Reveal as="h1" eager delay={0.06} class="blog-heading">
           {t.heading}
         </Reveal>
-        <Reveal as="p" eager delay={0.1} class={styles.intro}>
+        <Reveal as="p" eager delay={0.1} class="blog-intro">
           {t.intro}
         </Reveal>
-        <Reveal as="p" eager delay={0.12} class={styles.hubNote}>
+        <Reveal as="p" eager delay={0.12} class="blog-hubNote">
           {t.hubPre}
           <a href={`${blogBase}/your-childs-right-to-support-in-swedish-school`}>{t.parentGuide}</a>{", "}
           <a href={`${blogBase}/what-schools-must-do-for-neurodivergent-students`}>{t.schoolGuide}</a>{t.hubOr}
@@ -105,15 +102,15 @@ const blogSchema = {
 
         {
           topics.length > 0 && (
-            <Reveal eager delay={0.14} class={styles.topicsRow}>
-              <span class={styles.topicsLabel}>{t.topicsLabel}</span>
-              <div class={styles.tags}>
+            <Reveal eager delay={0.14} class="blog-topicsRow">
+              <span class="blog-topicsLabel">{t.topicsLabel}</span>
+              <div class="blog-tags">
                 {topics.map((g) => (
-                  <a class={styles.tagChip} href={`${blogBase}/tag/${g.slug}`}>
+                  <a class="blog-tagChip" href={`${blogBase}/tag/${g.slug}`}>
                     {g.label}
                   </a>
                 ))}
-                <a class={styles.tagChip} href={`${blogBase}/tags`}>
+                <a class="blog-tagChip" href={`${blogBase}/tags`}>
                   {t.allTopics}
                 </a>
               </div>
@@ -123,7 +120,7 @@ const blogSchema = {
 
         {
           posts.length > 0 ? (
-            <div class={styles.grid}>
+            <div class="blog-grid">
               {posts.map((post, i) => (
                 <Reveal delay={Math.min(i, 6) * 0.05}>
                   <BlogCard post={post} />
@@ -131,7 +128,7 @@ const blogSchema = {
               ))}
             </div>
           ) : (
-            <p class={styles.empty}>{t.empty}</p>
+            <p class="blog-empty">{t.empty}</p>
           )
         }
       </div>

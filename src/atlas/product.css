@@ -1,0 +1,225 @@
+.projection .recap,
+.projection .studio {
+  width: 100%;
+  height: 100%;
+}
+.recap {
+  pointer-events: none;
+}
+.recap .prize {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.studio {
+  visibility: hidden;
+  overflow: clip;
+  background: var(--feature-bg);
+}
+/* The mobile controls can extend below the projection. Carry the ending
+   colour all the way down to the first feature section. */
+.cinematic .movie:has(.studio:not([inert])) {
+  background: var(--feature-bg);
+}
+.movie:has(.studio:not([inert])) .rail {
+  background: none;
+}
+.notebook {
+  position: relative;
+  aspect-ratio: 1840/1240;
+  isolation: isolate;
+}
+.studio .notebook {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1840px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.notebook::before,
+.notebook::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+/* Reflected screen light falls off toward the camera. The foot of
+   the machine interrupts the reflection at the contact line. */
+.notebook::before {
+  inset: 84% -23% -45%;
+  background:
+    radial-gradient(ellipse 29% 6% at 50% 25%, #000 32%, transparent),
+    radial-gradient(ellipse 12% 35% at 54% 26%, #6994c95c, transparent),
+    radial-gradient(ellipse 30% 67% at 51% 9%, #3b466b87, transparent),
+    radial-gradient(ellipse 44% 17% at 50% 14%, #c3b4e14d, transparent);
+  opacity: var(--spill, 1);
+  z-index: -1;
+}
+.notebook::after {
+  inset: 83% 0.7% 3%;
+  background: radial-gradient(ellipse 38% 60% at 59% 68%, #5064b735, transparent);
+  mix-blend-mode: screen;
+  opacity: var(--spill, 1);
+}
+.notebook img {
+  pointer-events: none;
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.notebook .studentUI {
+  position: absolute;
+  left: calc(100% * 220 / 1840);
+  top: calc(100% * 70 / 1240);
+  width: calc(100% * 1400 / 1840);
+  border-radius: 1.14% / 1.7%;
+}
+.studio .studentUI {
+  filter: invert(1) hue-rotate(180deg) contrast(0.82) brightness(1.02);
+}
+.screenTitle {
+  display: none;
+}
+.studio .screenTitle {
+  display: block;
+  position: absolute;
+  top: 98px;
+  left: 520px;
+  color: #ebebf4;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.studio .takeaway {
+  position: absolute;
+  width: min(88%, 39em);
+  left: 0;
+  right: 0;
+  margin: auto;
+  text-align: center;
+  font-size: clamp(17px, min(1.48vw, 2.5svh), 27px);
+  text-wrap: balance;
+  line-height: 1.44;
+}
+#how .takeaway h3,
+#how .takeaway .lead {
+  font: inherit;
+  letter-spacing: -0.025em;
+  display: inline;
+  margin: 0;
+}
+#how .takeaway h3 {
+  font-weight: 600;
+}
+#how .takeaway .lead {
+  color: #b6b6bd;
+}
+.takeaway .restart {
+  display: flex;
+  margin: clamp(4px, 1.6svh, 22px) auto 0;
+  min-height: 44px;
+  font-size: clamp(14px, 0.8em, 19px);
+}
+@media (max-height: 544px) {
+  .studio .takeaway {
+    font-size: 14px;
+    width: 92%;
+  }
+  .takeaway .restart {
+    margin-top: 0;
+    min-height: 36px;
+  }
+}
+.productStill {
+  position: relative;
+  isolation: isolate;
+  margin: 11svh auto 0;
+}
+.productStill::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -11svh -50vw -100px;
+  background: linear-gradient(transparent, var(--feature-bg) 11svh);
+}
+.productStill .notebook {
+  margin: 0 auto 6svh;
+  width: min(100%, 950px);
+}
+dialog.inspectApp {
+  margin: auto;
+  padding: 0;
+  max-width: none;
+  border: none;
+  background: transparent;
+  width: min(94vw, calc(136dvh - 92px), 1400px);
+  overflow: visible;
+  border-radius: 0;
+}
+.inspectApp::backdrop {
+  background: #07070bdf;
+  backdrop-filter: blur(12px);
+}
+.inspectApp .circle {
+  margin: 0 0 10px auto;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  color: #141418;
+}
+.inspectApp .close {
+  width: 22px;
+  height: 22px;
+}
+.inspectApp > div {
+  overflow: auto;
+  border-radius: 14px;
+  overscroll-behavior: contain;
+}
+.inspectApp .studentUI {
+  display: block;
+  width: 100%;
+  min-width: min(980px, calc(136dvh - 92px));
+  max-width: none;
+  height: auto;
+}
+/* Keep the final links clear of the outgoing lesson layers. */
+.projection :is(.caption, .chapterNames, .script) {
+  pointer-events: none;
+}
+/* The hardware render has an opaque black backdrop. Follow its bezel
+   and keyboard edges in both the animated and reading layouts. */
+.notebook .chassis {
+  mask: url("/art/notebook-mask.svg") center / 100% 100% no-repeat;
+}
+.studio .takeaway a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+  text-decoration: none;
+}
+.studio .takeaway a:hover {
+  text-decoration: underline;
+}
+.productLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2.4vw, 36px);
+  margin: clamp(4px, 1.6svh, 22px) auto 0;
+  font-size: clamp(14px, 0.8em, 19px);
+}
+.productLinks .restart {
+  margin: 0;
+  font-size: inherit;
+}
+.productLinks a {
+  min-height: 44px;
+}
+@media (max-height: 544px) {
+  .productLinks {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,31 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url(/fonts/pairings/plus-jakarta-sans.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url(/fonts/pairings/dm-sans.woff2) format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  --face: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  --body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --type-weight: 470;
+  --type-spacing: -0.052em;
+}
+:root[data-pair] :is(h1, h2, h3, .spoken, .caption) {
+  font-weight: var(--type-weight);
+  letter-spacing: var(--type-spacing);
+}
+:root[data-pair] #how :is(h2, h3, .spoken, .caption) {
+  font-weight: var(--type-weight);
+  letter-spacing: var(--type-spacing);
+}
+:root[data-pair] :is(.passage h3, .slides h3) {
+  font-weight: 510;
+  letter-spacing: -0.03em;
+}

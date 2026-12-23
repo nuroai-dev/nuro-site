@@ -7,7 +7,6 @@ import { copy } from "@/components/brand/about/i18n";
 import { team } from "@/components/brand/about/team";
 import founders from "@/components/brand/about/assets/founders-wide.webp?url";
 import { getLang, localizePath } from "@/i18n/ui";
-import "@/styles/about.css";
 const lang = getLang(Astro.url), t = copy[lang].nuroAbout;
 const path = (url:string) => localizePath(url,lang);
 ---
@@ -37,6 +36,6 @@ const path = (url:string) => localizePath(url,lang);
       </div>
       <Reveal class="about-container about-belief"><p class="about-eyebrow">{t.beliefLabel}</p><p>{t.belief}</p></Reveal>
     </section>
-    <section class="about-invitation about-container"><Reveal><p class="about-eyebrow">{t.ctaLabel}</p><h2>{t.ctaTitle}</h2><p class="about-invitation-copy">{t.ctaText}</p><div class="about-invitation-actions"><a class="about-button" href={`${path("/")}?join=1`}>{t.join} <Arrow /></a><button type="button" class="about-text-link" data-contact-trigger>{t.contact} <Arrow /></button></div></Reveal></section>
+    <section class="about-invitation about-container"><Reveal><p class="about-eyebrow">{t.ctaLabel}</p><h2>{t.ctaTitle}</h2><p class="about-invitation-copy">{t.ctaText}</p><div class="about-invitation-actions"><a class="about-button" data-join href={`${path("/")}?join=1`}>{t.join} <Arrow /></a><button type="button" class="about-text-link" data-contact-trigger>{t.contact} <Arrow /></button></div></Reveal></section>
   </main>
 </SiteLayout>

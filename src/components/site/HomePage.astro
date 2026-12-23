@@ -1,16 +1,25 @@
 ---
-import Arrow from "@/components/site/Arrow.astro";
+// The launch front page: the Exhale film, the signup on the page, and the sections under it.
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import LandingExperience from "./LandingExperience";
+import { home } from "@/launch/page.mjs";
+import { copy } from "@/launch/copy.mjs";
 import { getLang } from "@/i18n/ui";
-const lang=getLang(Astro.url);
-const title=lang === "sv" ? "Nuro | Jag anpassar ditt skolarbete efter dig" : "Nuro | I adapt your schoolwork to you";
-const description=lang === "sv" ? "Möt Nuro. Jag anpassar ditt skolarbete efter dina styrkor, behov, intressen och mål. Gå med på väntelistan." : "Meet Nuro. I adapt your schoolwork to your strengths, needs, interests and goals. Join the waiting list.";
+import { SITE_URL } from "@/i18n/ui";
+
+const lang = getLang(Astro.url);
+const c = copy[lang];
 ---
-<SiteLayout title={title} description={description} home>
- <main id="main-content" class="landing-main" tabindex="-1">
-  <h1 id="landing-static-title" class="sr-only">{title}</h1>
-  <LandingExperience lang={lang} client:load />
-  <noscript><section class="site-hero site-container"><h2 class="site-title">{title}</h2><p class="site-intro">{description}</p><p>{lang === "sv" ? "Aktivera JavaScript för att använda formuläret, eller kontakta oss via e-post." : "Enable JavaScript to use the form, or contact us by email."}</p><a class="site-button" href="mailto:hello@nuroai.dev">hello@nuroai.dev <Arrow /></a></section></noscript>
- </main>
+<SiteLayout
+  title={c.title}
+  description={c.film.lead}
+  ogImage={`${SITE_URL}/og/launch-${lang}.jpg`}
+  ogImageAlt={lang === "sv" ? "Uppgifter. På ditt sätt. Nuro bredvid månen ur filmen." : "Assignments. Your way. Nuro beside the Moon from the film."}
+  home
+>
+  <main id="main" tabindex="-1">
+    <Fragment set:html={home(lang)} />
+  </main>
+  <script>
+    import "@/launch/client.js";
+  </script>
 </SiteLayout>

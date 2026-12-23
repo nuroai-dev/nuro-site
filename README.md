@@ -1,8 +1,8 @@
-# Nuro temporary site
+# Nuro website
 
-The refreshed Nuro website uses Astro 7.4.3 with the standalone Node adapter. React islands handle Nuro’s glass character, the animated logo, the waitlist and the Vaul contact drawer. English lives at `/`; Swedish at `/sv/`.
+Astro serves English at `/` and Swedish at `/sv/` using the standalone Node adapter. The Atlas homepage, lesson, navigation and styles live in `src/atlas`. The waitlist and contact drawer use the existing React forms and server endpoints. Open `/?join=1` or `/sv/?join=1` to preview signup.
 
-Navigation remains About, Press, Career and Contact, alongside the waitlist and legal links. Team is part of About; `/team` redirects there.
+Publish articles in `src/content/blog` and `src/content/blog-sv`. The homepage reads the latest four published stories from the same collection as its blog index. Update press coverage in `src/data/press.ts` and openings in `src/data/careers.ts`. The team appears on About and `/team` redirects there.
 
 ## Local development
 
@@ -23,6 +23,10 @@ npm run check:production
 ```
 
 The form checks require a loopback server with temporary data directories and no live mail key. They create test registrations and a test contact message.
+
+After building, run `npx playwright install chromium` once and `npm run check:atlas` to include browser tests for both languages, article links, signup, contact and mobile lesson gestures. This runs the production checks on a temporary local server with isolated data and intercepted email.
+
+Lesson credits live in `public/credits.txt`. Review the original demo voice clips, branding and font usage before public release.
 
 ## Deploy with the existing hosting stack
 

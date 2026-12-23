@@ -1,0 +1,133 @@
+.articles {
+  --side: max(7vw, (100vw - 1350px) / 2);
+  --gap: clamp(18px, 1.65vw, 32px);
+  padding-bottom: clamp(66px, 8vw, 135px);
+  overflow: clip;
+}
+.articleHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding-top: clamp(58px, 6vw, 100px);
+  margin-bottom: clamp(20px, 2.8vw, 54px);
+  border-top: 1px solid var(--rule);
+}
+.articleHead h2 {
+  font-size: clamp(38px, 4.2vw, 72px);
+}
+.articleHead a {
+  font-size: clamp(15px, 1.12vw, 19px);
+  letter-spacing: -0.024em;
+}
+.articleHead .arrow {
+  transition: transform 0.35s var(--ease);
+}
+.articleHead a:hover .arrow {
+  transform: translateX(4px);
+}
+.slides {
+  display: flex;
+  position: relative;
+  gap: var(--gap);
+  padding: 8px var(--side);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--side);
+  scrollbar-width: none;
+}
+.slides::-webkit-scrollbar {
+  display: none;
+}
+.slides > a {
+  flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+  scroll-snap-align: start;
+}
+.slides > a:last-child {
+  scroll-snap-align: end;
+}
+.slides:focus-visible {
+  outline-offset: -3px;
+}
+.slides > a > div {
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  border-radius: clamp(18px, 1.5vw, 28px);
+  background: #f5f5f7;
+}
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 76% 50%;
+  transition: transform 0.8s var(--ease);
+}
+.slides a:first-child img {
+  object-position: 50% 58%;
+}
+@media (hover: hover) {
+  .slides a:hover img {
+    transform: scale(1.035);
+  }
+}
+.slides time {
+  display: block;
+  font-size: clamp(14px, 1.04vw, 17px);
+  color: var(--muted);
+  margin: 1.3em 0 0.52em;
+}
+.slides h3 {
+  font:
+    510 clamp(21px, 1.56vw, 28px)/1.22 var(--body);
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+  max-width: 29ch;
+}
+.slideArrows {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: clamp(22px, 2.2vw, 42px);
+}
+.slideArrows button {
+  width: 44px;
+  height: 44px;
+  background: #eeeef0;
+}
+.slideArrows button:hover {
+  background: #e4e4e8;
+}
+.slideArrows button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+.galleryPosition {
+  flex: 1;
+  height: 2px;
+  margin-right: 12px;
+  background: #0002;
+}
+.galleryPosition i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+}
+@media (max-width: 940px), (pointer: coarse), (max-height: 544px) {
+  .articles {
+    --side: max(5.5vw, var(--safe-x) + 10px);
+  }
+}
+@media (max-width: 940px) {
+  .slides > a {
+    flex-basis: calc((100% - var(--gap)) / 2);
+  }
+}
+@media (max-width: 650px) {
+  .slides > a {
+    flex-basis: min(81vw, 395px);
+  }
+}

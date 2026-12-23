@@ -1,0 +1,67 @@
+/* Keep this trial in one layer so the previous artwork is available by
+   removing the import. The light is anchored to the exposed edge of each card. */
+.examples
+  :is([data-demo="teacher"], [data-demo="recording"], [data-demo="reading"])
+  .featureArt {
+  background:
+    radial-gradient(
+      ellipse 43% 48% at var(--light),
+      #8e90a5 12%,
+      transparent 90%
+    ),
+    radial-gradient(
+      ellipse 58% 64% at var(--sky),
+      var(--tint) 27%,
+      transparent 94%
+    ),
+    radial-gradient(
+      ellipse 76% 93% at var(--horizon),
+      #497bbb 17%,
+      #284883 42%,
+      #182858 60%,
+      #131929 81%,
+      var(--feature-bg)
+    );
+}
+
+[data-demo="teacher"] .featureArt {
+  --light: 81% 116%;
+  --sky: 66% 105%;
+  --horizon: 55% 103%;
+  --tint: #83c2ce;
+}
+
+/* The recording has text directly over the light, so keep its brightest
+   part beyond the lower corner. */
+[data-demo="recording"] .featureArt {
+  --light: 103% 125%;
+  --sky: 105% 128%;
+  --horizon: 78% 139%;
+  --tint: #74b0c1;
+}
+[data-demo="recording"] .lecture {
+  background: none;
+}
+
+[data-demo="reading"] .featureArt {
+  --light: 17% 110%;
+  --sky: 28% 100%;
+  --horizon: 46% 99%;
+  --tint: #8eb6d9;
+}
+
+/* Keep the schedule's original blue palette, with a soft transition through
+   the highlight at the top and right edges. */
+.examples [data-demo="plan"] .featureArt {
+  background:
+    radial-gradient(
+      ellipse 106% 120% at 92% -31%,
+      #325367,
+      #80b2cc 48%,
+      #779fb9 53%,
+      #354e68 66%,
+      #142139 81%,
+      transparent 105%
+    ),
+    linear-gradient(150deg, #2c405b, #060813);
+}

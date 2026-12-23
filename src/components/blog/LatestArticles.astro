@@ -1,0 +1,34 @@
+---
+import { icon } from "@/atlas/page.mjs";
+import { getLang, localizePath } from "@/i18n/ui";
+import { publishedPosts } from "@/lib/published-posts";
+
+const lang = getLang(Astro.url);
+const sv = lang === "sv";
+const blog = localizePath("/blog", lang);
+const posts = (await publishedPosts(lang)).slice(0, 4);
+const date = new Intl.DateTimeFormat(sv ? "sv-SE" : "en-GB", { dateStyle: "medium", timeZone: "UTC" });
+const covers = ["/art/student.webp", "/art/teacher.webp", "/art/family.webp", "/art/desk.webp"];
+---
+{posts.length > 0 && (
+  <section class="articles" id="articles" aria-labelledby="latest" tabindex="-1">
+    <div class="wrap articleHead">
+      <h2 id="latest">{sv ? "Senaste artiklarna" : "Latest articles"}</h2>
+      <a class="plain" href={blog}>{sv ? "Alla artiklar" : "All articles"}<Fragment set:html={icon("arrow")} /></a>
+    </div>
+    <div class="slides" tabindex="0" role="group" aria-labelledby="latest">
+      {posts.map(({ id, data }, i) => (
+        <a href={blog + "/" + id}>
+          <div><img loading="lazy" src={data.heroImage || covers[i]} alt="" /></div>
+          <time datetime={data.pubDate.toISOString()}>{date.format(data.pubDate)}</time>
+          <h3>{data.title}</h3>
+        </a>
+      ))}
+    </div>
+    <div class="slideArrows wrap js">
+      <div class="galleryPosition" aria-hidden="true"><i></i></div>
+      <button class="circle" aria-label={sv ? "Föregående artikel" : "Previous article"} aria-disabled="true" set:html={icon("back")} />
+      <button class="circle" aria-label={sv ? "Nästa artikel" : "Next article"} set:html={icon("arrow")} />
+    </div>
+  </section>
+)}
