@@ -54,9 +54,15 @@ export function mountJoin(boxes) {
       error = q(".joinError"),
       meta = q(".joinMeta"),
       next = q(".joinNext"),
-      chips = [...box.querySelectorAll(".joinChip input")];
+      chips = [...box.querySelectorAll(".joinChip input")],
+      comment = q(".joinComment"),
+      text = q(".joinComment textarea"),
+      note = q(".joinCommentNote"),
+      sendNote = q(".joinComment .joinNext");
     let email = "",
       entry = null,
+      // What the role step saved; a comment is added to the same signup without undoing it.
+      answers = { roles: [], note: "" },
       duplicate = false,
       busy = false,
       morph = null;
@@ -69,7 +75,7 @@ export function mountJoin(boxes) {
       const line = pane.querySelector("[data-type]");
       let after = 0;
       if (line) after = type(line, line.dataset.text || line.textContent) * 0.45;
-      [...pane.querySelectorAll(".joinMeta,.joinChip,.joinNext,.joinSub,.joinReceipt,.joinRestart:not([hidden])")].forEach(
+      [...pane.querySelectorAll(".joinMeta,.joinChip,.joinRole .joinNext,.joinSub,.joinReceipt,.joinComment:not([hidden]),.joinRestart:not([hidden])")].forEach(
         (el, i) => el.style.setProperty("--at", Math.round(after + 60 + i * 45) + "ms"),
       );
       pane.classList.remove("arrive");
@@ -173,7 +179,7 @@ export function mountJoin(boxes) {
         duplicate = result.duplicate;
         // Someone already on the list has nothing more to answer.
         if (duplicate) {
-          boxes.forEach((other) => other.dispatchEvent(new CustomEvent("joined", { detail: { email, from: box } })));
+          boxes.forEach((other) => other.dispatchEvent(new CustomEvent("joined", { detail: { email, from: box, entry: null } })));
           return;
         }
         await go("role");
@@ -192,22 +198,47 @@ export function mountJoin(boxes) {
       if (busy) return;
       busy = true;
       const roles = chips.filter((chip) => chip.checked).map((chip) => chip.value);
+      const picked = { roles: roles.filter((role) => WAITLIST_ROLES.includes(role)), note: roles.includes("other") ? "Other adult" : "" };
       try {
         // The email is already saved; a failed answer must not cost the visitor their place.
         if (roles.length && entry)
-          await updateWaitlist(entry, {
-            roles: roles.filter((role) => WAITLIST_ROLES.includes(role)),
-            student_ages: [],
-            message: roles.includes("other") ? "Other adult" : "",
-          }).catch(() => {});
+          await updateWaitlist(entry, { roles: picked.roles, student_ages: [], message: picked.note }).catch(() => {});
         // Every box on the page shows the same ending.
-        boxes.forEach((other) => other.dispatchEvent(new CustomEvent("joined", { detail: { email, from: box } })));
+        boxes.forEach((other) => other.dispatchEvent(new CustomEvent("joined", { detail: { email, from: box, entry, answers: picked } })));
+      } finally {
+        busy = false;
+      }
+    });
+    function noted(state) {
+      note.textContent = note.dataset[state] || note.dataset.hint;
+      note.dataset.state = state;
+      sendNote.disabled = state === "sent" || !text.value.trim();
+      sendNote.toggleAttribute("data-quiet", sendNote.disabled);
+    }
+    text.addEventListener("input", () => noted("hint"));
+    comment.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const words = text.value.trim();
+      if (busy || !words || !entry?.editToken) return;
+      busy = true;
+      sendNote.disabled = true;
+      try {
+        const message = [answers.note, words].filter(Boolean).join(". ");
+        await updateWaitlist(entry, { roles: answers.roles, student_ages: [], message });
+        noted("sent");
+      } catch {
+        noted("failed");
       } finally {
         busy = false;
       }
     });
     box.addEventListener("joined", async ({ detail }) => {
       q(".joinReceipt strong").textContent = detail.email;
+      entry = detail.entry;
+      answers = detail.answers || { roles: [], note: "" };
+      comment.reset();
+      comment.hidden = PREVIEW || !entry?.editToken;
+      noted("hint");
       await go("done", { instant: detail.from !== box });
       if (detail.from === box) panes.done.querySelector(".joinAsk").focus({ preventScroll: true });
     });
@@ -223,6 +254,8 @@ export function mountJoin(boxes) {
     box.addEventListener("restart", async ({ detail }) => {
       form.reset();
       panes.role.reset();
+      comment.reset();
+      entry = null;
       count();
       invalid(false);
       await go("email", { instant: detail.from !== box });
@@ -240,6 +273,7 @@ export function mountJoin(boxes) {
         if (el.matches("[data-type]")) el.dataset.text = el.textContent;
       });
       count();
+      noted(note.dataset.state || "hint");
       const line = panes[box.dataset.step].querySelector("[data-type]");
       if (line) type(line, line.dataset.text);
     });

@@ -413,6 +413,72 @@
   font-weight: 500;
   overflow-wrap: anywhere;
 }
+.joinComment {
+  margin: 16px auto 0;
+  padding: 16px 18px 14px;
+  border: 2px solid transparent;
+  border-radius: 22px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(#1616231a, #1616231a) border-box;
+  box-shadow: 0 16px 40px -22px #4637a580;
+  text-align: left;
+  transition: box-shadow 0.3s;
+}
+.joinComment:focus-within {
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    var(--holo) 0 0/300% 100% border-box;
+}
+.joinComment label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.joinComment textarea {
+  display: block;
+  width: 100%;
+  min-height: 76px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  resize: vertical;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.joinComment textarea::placeholder {
+  color: #8d8d97;
+}
+.joinCommentFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+.joinCommentNote {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  color: var(--muted) !important;
+}
+.joinCommentNote[data-state="failed"] {
+  color: #933d23 !important;
+}
+.joinComment .joinNext {
+  flex: none;
+  min-width: 0;
+  min-height: 42px;
+  margin-top: 0;
+  padding: 8px 18px;
+}
+.joinComment .joinNext:disabled {
+  transform: none;
+  cursor: default;
+}
 .joinRestart {
   margin: 14px auto 0;
   font-size: 14px;
@@ -978,7 +1044,7 @@ body > header,
   .joinWord i {
     animation: letterIn 0.44s cubic-bezier(0.2, 0.7, 0.2, 1) var(--at, 0ms) backwards;
   }
-  .arrive :is(.joinMeta, .joinChip, .joinNext, .joinSub, .joinReceipt, .joinRestart) {
+  .arrive :is(.joinMeta, .joinChip, .joinNext, .joinSub, .joinReceipt, .joinComment, .joinRestart) {
     animation: stepIn 0.44s cubic-bezier(0.2, 0.7, 0.2, 1) var(--at, 0ms) backwards;
   }
   .arrive .joinTick {
