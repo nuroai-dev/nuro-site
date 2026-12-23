@@ -248,3 +248,23 @@ main#main-content .press-row > div > a:is(:hover, :focus-visible),
 main#main-content :is(.site-text-link, .about-text-link):is(:hover, :focus-visible) {
   color: var(--birth-ink, #17171b);
 }
+
+/* Links inside running text are small pills: light grey, dark words, no underline. */
+main#main-content :is(.legal-body, .blog-prose, .blog-hubNote, .guide-answer, .guide-definition) a:not([class]),
+main#main-content .career-role-mail {
+  color: var(--birth-ink, #17171b);
+  text-decoration: none;
+  background-color: #17171b0f;
+  padding: 0.12em 0.62em 0.16em;
+  margin-inline: 0.08em;
+  border-radius: 100px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+main#main-content :is(.legal-body, .blog-prose, .blog-hubNote, .guide-answer, .guide-definition) a:not([class]):is(:hover, :focus-visible),
+main#main-content .career-role-mail:is(:hover, :focus-visible) {
+  color: var(--birth-ink, #17171b);
+  text-decoration: none;
+  background-color: #17171b1f;
+}
