@@ -58,7 +58,7 @@ The repository contains no production credentials or form submissions. Keep `/da
 
 ## Ad measurement (off by default)
 
-`PUBLIC_META_PIXEL_ID` turns on the Meta Pixel, and it is read when the site is built, so changing it needs a new build. Unset or not all digits, the build contains nothing about it. With an id, the front page asks for consent. After Accept, Meta's script runs in a sandboxed frame (`src/pixel/frame.astro`, served at `/measure`) that cannot read the page, and only `PageView` and `Lead` are sent. No other page loads it. The policy text in `src/pixel/policy.ts` is a draft until approved.
+`PUBLIC_META_PIXEL_ID` turns on the Meta Pixel, and it is read when the site is built, so changing it needs a new build. Unset or not all digits, the build contains no pixel, banner or script. With an id, the front page asks for consent. After Accept, Meta's script runs in a sandboxed frame (`src/pixel/frame.astro`, served at `/measure`) that cannot read the page, and only `PageView` and `Lead` are sent. No other page loads it. The privacy policy always describes the measurement; its "not switched on yet" paragraph shows only without an id.
 
 `npm run check:pixel` proves this in a browser. It needs a build made with the dummy id in `scripts/check-pixel.mjs` and answers for facebook.com itself, so no event reaches Meta.
 

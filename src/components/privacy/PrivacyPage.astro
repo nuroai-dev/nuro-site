@@ -5,7 +5,6 @@ import SiteLayout from "@/layouts/SiteLayout.astro";
 import Reveal from "@/components/motion/Reveal.astro";
 import { getLang } from "@/i18n/ui";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema.astro";
-import { pixelPolicy } from "@/pixel/policy";
 
 const lang = getLang(Astro.url);
 const t = {
@@ -15,7 +14,7 @@ const t = {
       "How Nuro handles personal data collected through this website, what we collect, why, and the rights you have under the GDPR.",
     eyebrow: "Legal",
     heading: "Privacy Policy",
-    updated: "Last updated 29 October 2026",
+    updated: "Last updated 30 December 2026",
     intro:
       "This policy explains how Nuro handles personal data collected through this website, primarily the waitlist and contact forms. We keep data collection to the minimum we need, and we never sell your personal data.",
     collectHeading: "What we collect",
@@ -40,7 +39,17 @@ const t = {
       "To keep the site secure and working, on the basis of our legitimate interest in operating the service.",
     sharingHeading: "Sharing",
     sharingBody:
-      "We use a small number of trusted service providers (for example, email delivery and website hosting) who process data on our behalf under appropriate agreements. We do not sell your data or share it for advertising.",
+      "We use a small number of trusted service providers (for example, email delivery and website hosting) who process data on our behalf under appropriate agreements. We do not sell your data. If you accept ad measurement, we also share the data described below with Meta.",
+    adsHeading: "Ad measurement with Meta",
+    adsNotYet: "This measurement is not switched on yet. Once it is, the following applies.",
+    adsWhat: "If you accept ad measurement on our front page, we use the Meta Pixel. It tells Meta Platforms Ireland Ltd that the front page was visited and, if you join the waitlist, that a signup was completed. Meta also receives your IP address, the time, technical details such as browser type and screen size, and any cookies Meta already has in your browser. If you use Facebook or Instagram, Meta may link this to your account.",
+    adsNot: "We do not send your email address, your role, your comment, anything about a child or a diagnosis, or which other pages you have read. The pixel is not loaded on any other page, such as the blog or this one.",
+    adsWhy: "We do this to see which of our ads lead to waitlist signups. The legal basis is your consent. Nothing is loaded from Meta before you accept, and the site works the same if you decline.",
+    adsWithdraw:
+      "You can withdraw your consent at any time through “Ad measurement” at the bottom of the front page. We then stop sending data to Meta. Withdrawing does not affect what was sent before.",
+    adsTransfer:
+      "Meta may transfer the data to countries outside the EU/EEA, including the United States. According to Meta, such transfers rely on the EU-US Data Privacy Framework or the European Commission’s standard contractual clauses. Meta is responsible for its own use of the data and describes it in ",
+    adsLink: "Meta’s privacy policy",
     retentionHeading: "How long we keep it",
     retentionBody:
       "We keep waitlist and contact data only as long as needed for the purpose it was collected, or until you ask us to remove it.",
@@ -61,7 +70,7 @@ const t = {
       "Hur Nuro hanterar personuppgifter som samlas in via den här webbplatsen, vad vi samlar in, varför, och vilka rättigheter du har enligt GDPR.",
     eyebrow: "Juridik",
     heading: "Integritetspolicy",
-    updated: "Senast uppdaterad 29 oktober 2026",
+    updated: "Senast uppdaterad 30 december 2026",
     intro:
       "Den här policyn förklarar hur Nuro hanterar personuppgifter som samlas in via den här webbplatsen, främst via väntelistan och kontaktformulären. Vi håller insamlingen av uppgifter till ett minimum, och vi säljer aldrig dina personuppgifter.",
     collectHeading: "Vad vi samlar in",
@@ -87,7 +96,17 @@ const t = {
       "För att hålla webbplatsen säker och fungerande, med stöd av vårt berättigade intresse av att driva tjänsten.",
     sharingHeading: "Delning",
     sharingBody:
-      "Vi använder ett fåtal betrodda tjänsteleverantörer (till exempel för e-postutskick och webbhotell) som behandlar uppgifter för vår räkning enligt lämpliga avtal. Vi säljer inte dina uppgifter och delar dem inte för annonsering.",
+      "Vi använder ett fåtal betrodda tjänsteleverantörer (till exempel för e-postutskick och webbhotell) som behandlar uppgifter för vår räkning enligt lämpliga avtal. Vi säljer inte dina uppgifter. Om du godkänner annonsmätning delar vi också de uppgifter som beskrivs nedan med Meta.",
+    adsHeading: "Annonsmätning med Meta",
+    adsNotYet: "Den här mätningen är inte påslagen än. När den slås på gäller följande.",
+    adsWhat: "Om du godkänner annonsmätning på vår startsida använder vi Meta-pixeln. Den berättar för Meta Platforms Ireland Ltd att startsidan har besökts och, om du går med på väntelistan, att en anmälan har slutförts. Meta får också din IP-adress, tidpunkten, tekniska uppgifter som webbläsartyp och skärmstorlek samt eventuella kakor som Meta redan har i din webbläsare. Om du använder Facebook eller Instagram kan Meta koppla detta till ditt konto.",
+    adsNot: "Vi skickar inte din e-postadress, din roll, din kommentar, något om ett barn eller en diagnos, eller vilka andra sidor du har läst. Pixeln laddas inte på någon annan sida, till exempel bloggen eller den här sidan.",
+    adsWhy: "Vi gör detta för att se vilka av våra annonser som leder till anmälningar till väntelistan. Den rättsliga grunden är ditt samtycke. Inget laddas från Meta innan du godkänner, och webbplatsen fungerar likadant om du nekar.",
+    adsWithdraw:
+      "Du kan när som helst återkalla ditt samtycke via ”Annonsmätning” längst ner på startsidan. Då slutar vi skicka uppgifter till Meta. Återkallelsen påverkar inte det som redan har skickats.",
+    adsTransfer:
+      "Meta kan föra över uppgifterna till länder utanför EU/EES, bland annat USA. Enligt Meta sker sådana överföringar med stöd av EU-US Data Privacy Framework eller EU-kommissionens standardavtalsklausuler. Meta ansvarar för sin egen användning av uppgifterna och beskriver den i ",
+    adsLink: "Metas integritetspolicy",
     retentionHeading: "Hur länge vi sparar uppgifterna",
     retentionBody:
       "Vi sparar uppgifter från väntelistan och kontaktformulären bara så länge som behövs för det ändamål de samlades in för, eller tills du ber oss ta bort dem.",
@@ -104,7 +123,6 @@ const t = {
       ". Nuro AI AB (org.nr 559582-1827) är personuppgiftsansvarig för uppgifterna som beskrivs här.",
   },
 }[lang];
-const ads = __META_PIXEL_ID__ ? pixelPolicy[lang] : null;
 
 export const prerender = true;
 ---
@@ -119,7 +137,7 @@ export const prerender = true;
           {t.heading}
         </Reveal>
         <Reveal as="p" eager delay={0.1} class="legal-meta">
-          {ads?.updated ?? t.updated}
+          {t.updated}
         </Reveal>
 
         <div class="legal-body">
@@ -151,16 +169,15 @@ export const prerender = true;
           </ul>
 
           <h2>{t.sharingHeading}</h2>
-          <p>{ads?.sharingBody ?? t.sharingBody}</p>{ads && (
-            <>
-              <h2>{ads.heading}</h2>
-              <p>{ads.what}</p>
-              <p>{ads.not}</p>
-              <p>{ads.why}</p>
-              <p>{ads.withdraw}</p>
-              <p>{ads.transfer}<a href="https://www.facebook.com/privacy/policy" rel="noopener noreferrer">{ads.link}</a>.</p>
-            </>
-          )}
+          <p>{t.sharingBody}</p>
+
+          <h2>{t.adsHeading}</h2>
+          {!__META_PIXEL_ID__ && <p>{t.adsNotYet}</p>}
+          <p>{t.adsWhat}</p>
+          <p>{t.adsNot}</p>
+          <p>{t.adsWhy}</p>
+          <p>{t.adsWithdraw}</p>
+          <p>{t.adsTransfer}<a href="https://www.facebook.com/privacy/policy" rel="noopener noreferrer">{t.adsLink}</a>.</p>
 
           <h2>{t.retentionHeading}</h2>
           <p>{t.retentionBody}</p>
