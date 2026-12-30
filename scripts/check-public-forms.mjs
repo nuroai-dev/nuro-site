@@ -1,6 +1,5 @@
-/** Run only against a local server with temporary WAITLIST_DIR/CONTACT_DIR and no mail key.
- * PUBLIC_SITE_TEST_URL=http://localhost:5192 node scripts/check-public-forms.mjs
- */
+// Run only against a local server with temporary WAITLIST_DIR/CONTACT_DIR and no mail key.
+// PUBLIC_SITE_TEST_URL=http://localhost:5192 node scripts/check-public-forms.mjs
 import assert from "node:assert/strict";
 const base = process.env.PUBLIC_SITE_TEST_URL;
 if (!base || !["localhost", "127.0.0.1"].includes(new URL(base).hostname))
@@ -85,6 +84,8 @@ const legacy = await send("/api/waitlist", {
   message: "Legacy form contract check",
 });
 assert.equal(legacy.status, 200);
+for (const [i, ad_code] of ["a1", "zz", ["a1"], null].entries())
+  assert.equal((await send("/api/waitlist", { email: `${unique}-ad${i}@example.com`, ad_code })).status, 200);
 assert.equal(
   (await send("/api/contact", { name: "", email, message: "Test" })).status,
   400,
@@ -100,5 +101,5 @@ assert.equal(
   200,
 );
 console.log(
-  "Form checks passed: validation, student-role rejection, atomic duplicate handling, protected updates, legacy form and contact storage.",
+  "Form checks passed: validation, student-role rejection, atomic duplicate handling, protected updates, legacy form, ad codes never blocking a signup, and contact storage.",
 );

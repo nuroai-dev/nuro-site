@@ -62,6 +62,12 @@ The repository contains no production credentials or form submissions. Keep `/da
 
 `npm run check:pixel` proves this in a browser. It needs a build made with the dummy id in `scripts/check-pixel.mjs` and answers for facebook.com itself, so no event reaches Meta.
 
+## Signups per ad
+
+Give each ad its own link, `https://nuroai.dev/sv?k=a1`. The codes are the list in `src/lib/waitlist/ad-code.mjs`, shared by browser, server and count. The code follows the visitor in the address only (`src/scripts/ad-link.ts`), with no cookie or storage, and is never added to links that leave the site. A new signup is saved with it as `ad_code`. An unknown code is dropped and the signup still succeeds; a duplicate keeps what it had. Nothing is sent to Meta.
+
+`WAITLIST_EXPORT_TOKEN=... npm run count:ads` prints signups per code from the protected export; add `-- http://localhost:3300` for another server. After a build, `npm run check:ads` tests all of this in a browser on a temporary local server.
+
 ## Remaining launch checks
 
 The refreshed build and local integration checks passed on 28 October 2026, including stored registrations surviving a Node restart and mocked Resend delivery/error handling. Live hosting, durable-volume retention and actual inbox delivery still need verification with the site’s deployment credentials.

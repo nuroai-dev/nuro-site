@@ -13,6 +13,8 @@
     "check:forms": "node scripts/check-public-forms.mjs",
     "check:pixel": "node scripts/check-pixel.mjs",
     "check:production": "node scripts/check-production.mjs",
+    "check:ads": "node scripts/check-production.mjs --ads",
+    "count:ads": "node scripts/count-signups.mjs",
     "check:atlas": "node scripts/check-production.mjs --atlas"
   },
   "dependencies": {

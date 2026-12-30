@@ -18,6 +18,7 @@ export type WaitlistEntry = {
   role: string;
   student_ages: string[];
   message: string;
+  ad_code?: string;
 };
 const directory = process.env.WAITLIST_DIR || "/data";
 const file = join(directory, "waitlist.jsonl");

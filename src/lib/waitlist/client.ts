@@ -1,3 +1,4 @@
+import { adCodeIn } from "./ad-code.mjs";
 import { WAITLIST_ROLES, WAITLIST_AGES } from "./options";
 export { WAITLIST_ROLES, WAITLIST_AGES } from "./options";
 
@@ -28,7 +29,7 @@ export async function joinWaitlist(
   const response = await fetch("/api/waitlist", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({ email, ad_code: adCodeIn(location.search) }),
   });
   const body = await response.json();
   const entry = { email, id: "", roles: [], student_ages: [], message: "" };
