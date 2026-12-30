@@ -37,6 +37,10 @@ try{
    const { checkAtlas } = await import('./check-atlas.mjs');
    await checkAtlas(base);
  }
+ if (process.argv.includes('--ads')) {
+   const { checkAdCodes } = await import('./check-ad-code.mjs');
+   await checkAdCodes(base, dir, env.WAITLIST_EXPORT_TOKEN);
+ }
  await stop();
  const rejected=spawn(process.execPath,['scripts/start.mjs'],{cwd,env:{...env,RESEND_API_KEY:''},stdio:'pipe'});const code=await new Promise(r=>rejected.once('exit',r));assert.equal(code,1);
  console.log('Built server passes: restart persistence, protected edits/exports, Resend request format, mail-failure recovery, missing-production-config guard. No external emails sent.');

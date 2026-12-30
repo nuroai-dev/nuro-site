@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { WAITLIST_ROLES, WAITLIST_AGES } from "@/lib/waitlist/options";
+import { adCode } from "@/lib/waitlist/ad-code.mjs";
 import { ROLE_OPTIONS, getCopy } from "@/components/waitlist/copy";
 
 const legacyRoles = new Set<string>(["Not specified", ...WAITLIST_ROLES, ...ROLE_OPTIONS, ...getCopy("sv").roleOptions]);
@@ -63,6 +64,8 @@ export const POST: APIRoute = async ({ request }) => {
     role: role.trim(),
     student_ages: ages,
     message,
+    // Anything but a listed code is dropped, and the signup still goes through.
+    ad_code: adCode(body.ad_code),
   };
   try {
     const result = await joinWaitlistEntry(entry);

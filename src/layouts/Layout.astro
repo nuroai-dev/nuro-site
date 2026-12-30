@@ -200,5 +200,8 @@ const STRUCTURED_DATA = {
   <body id="top">
     <a class="skip" href="#main-content">{LANG === "sv" ? "Hoppa till huvudinnehållet" : "Skip to main content"}</a>
     <slot />
+    <script>
+      import "@/scripts/ad-link";
+    </script>
   </body>
 </html>
