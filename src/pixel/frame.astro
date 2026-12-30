@@ -1,0 +1,34 @@
+---
+// The only page Meta's script runs on. The front page opens it sandboxed, so it cannot
+// see the signup form, the address, the referrer or storage. Routed in astro.config.mjs.
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Nuro</title>
+    <script is:inline define:vars={{ id: __META_PIXEL_ID__ }}>
+      function load() {
+        const fbq = (window.fbq = window._fbq = function () {
+          fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
+        });
+        Object.assign(fbq, { push: fbq, loaded: true, version: "2.0", queue: [], disablePushState: true });
+        // No automatic events, and no user data in init: advanced matching stays off.
+        fbq("set", "autoConfig", false, id);
+        fbq("init", id);
+        const script = document.createElement("script");
+        script.src = "https://connect.facebook.net/en_US/fbevents.js";
+        document.head.append(script);
+      }
+      // Opened on its own this page does nothing: only the page around it can start it.
+      addEventListener("message", ({ source, data }) => {
+        if (parent === window || source !== parent || (data !== "PageView" && data !== "Lead")) return;
+        if (!window.fbq) load();
+        window.fbq("trackSingle", id, data);
+      });
+    </script>
+  </head>
+  <body></body>
+</html>

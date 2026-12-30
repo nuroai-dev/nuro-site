@@ -32,7 +32,6 @@ const icon = (name) =>
   '"/></svg>';
 const mascot = (m) => '<img src="/stills/' + m + '-256.webp" class="mini" width="64" height="64" alt="">';
 const join = (c, home = "") => `<a class="pill join" href="${home}#waitlist" data-join>${c.join}${icon("arrow")}</a>`;
-// The signup lives on the page. One box sits under the headline and one closes the page.
 // The waitlist's own role names, in the order the choices are shown. "Other adult" has no
 // role of its own there, so it is saved as a note.
 const ROLES = ["parent", "teacher", "principal", "other"];
@@ -115,10 +114,12 @@ function mobileLinks(c, home) {
 export function footer(lang, alternate, home = "") {
   const c = copy[lang];
   const cols = directories(c, home);
+  // Front page only, and only in builds with a pixel id: reopens the consent banner.
+  const adChoice = __META_PIXEL_ID__ && !home ? `<a href="#ad-consent" class="js" data-ad-consent>${lang === "sv" ? "Annonsmätning" : "Ad measurement"}</a>` : "";
   return `<footer class="wrap">
  <div class="footNav">
  <a class="logo" href="${home || "#top"}">${logo}</a>
- ${cols.map(([title, ...links]) => `<nav aria-label="${title}"><strong>${title}</strong>${links.map(([href, t]) => `<a href="${href}"${href.startsWith("mailto:") ? " data-contact-trigger" : ""} ${href.startsWith("https") ? 'target="_blank" rel="noopener noreferrer"' : ""}>${t}${href.startsWith("https://www.") ? icon("arrow") : ""}</a>`).join("")}</nav>`).join("")}
+ ${cols.map(([title, ...links], i) => `<nav aria-label="${title}"><strong>${title}</strong>${links.map(([href, t]) => `<a href="${href}"${href.startsWith("mailto:") ? " data-contact-trigger" : ""} ${href.startsWith("https") ? 'target="_blank" rel="noopener noreferrer"' : ""}>${t}${href.startsWith("https://www.") ? icon("arrow") : ""}</a>`).join("")}${i === 3 ? adChoice : ""}</nav>`).join("")}
  </div>
  <div class="outline" aria-hidden="true"></div>
  <div class="credit"><span>© Nuro, 2026</span><span><i></i>${c.credit}</span><div class="tools">${language(c, alternate)}<a href="#top" class="plain">${c.top}${icon("up")}</a></div></div>
