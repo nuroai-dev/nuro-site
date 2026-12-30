@@ -1,9 +1,4 @@
-// Signup on the page: an email, an optional "who are you", and a thank you.
-// The motion follows the live Nuro site: the button turns into Nuro's mark,
-// each step leaves and arrives through a soft blur, the question appears
-// letter by letter and the choices rise in one after another.
-//
-// The email is saved first (POST /api/waitlist). The optional "who are you" answer is
+// Signup on the page. The email is saved first (POST /api/waitlist); the optional answers are
 // added to the same signup afterwards with the edit token the first call returns.
 import { joinWaitlist, updateWaitlist, waitlistEmail, WAITLIST_ROLES } from "@/lib/waitlist/client";
 const PREVIEW = false;
@@ -182,6 +177,7 @@ export function mountJoin(boxes) {
           boxes.forEach((other) => other.dispatchEvent(new CustomEvent("joined", { detail: { email, from: box, entry: null } })));
           return;
         }
+        if (__META_PIXEL_ID__) document.dispatchEvent(new Event("nuro-signup"));
         await go("role");
         panes.role.querySelector(".joinAsk").focus({ preventScroll: true });
       } catch {

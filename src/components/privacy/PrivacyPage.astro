@@ -172,7 +172,7 @@ export const prerender = true;
           <p>{t.sharingBody}</p>
 
           <h2>{t.adsHeading}</h2>
-          <p>{t.adsNotYet}</p>
+          {!__META_PIXEL_ID__ && <p>{t.adsNotYet}</p>}
           <p>{t.adsWhat}</p>
           <p>{t.adsNot}</p>
           <p>{t.adsWhy}</p>

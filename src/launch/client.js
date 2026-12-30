@@ -56,6 +56,7 @@ mountQuestions();
 mountJoin(all(".joinBox"));
 mountLesson($(".lessonBox"));
 mountLanguage();
+if (__META_PIXEL_ID__) import("@/pixel/consent.js");
 // Opening the full library is not part of this page.
 mountReel(blocks, root.lang, () => {});
 
